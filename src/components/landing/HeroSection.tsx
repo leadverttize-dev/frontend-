@@ -1,259 +1,240 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, CalendarCheck2, RotateCcw, Sparkles } from "lucide-react";
 
 interface HeroSectionProps {
   onBookDemo: () => void;
   pilotCohortLabel: string;
 }
 
-interface DossierTab {
-  code: string;
+interface ThreadMessage {
+  sender: "ai" | "buyer" | "booked";
   label: string;
-  stamp: string;
-  stampTone: "clay" | "ochre" | "sage";
-  recordId: string;
-  property: string;
-  buyer: string;
-  timeline: string;
-  excerpt: string;
-  footerNote: string;
+  text: string;
+  meta: string;
 }
 
-const DOSSIER_TABS: DossierTab[] = [
+const CONVERSATION_STEPS: ThreadMessage[] = [
   {
-    code: "01",
-    label: "Dormant",
-    stamp: "CONSENT VERIFIED",
-    stampTone: "ochre",
-    recordId: "FILE #DXB-4092 · 114 DAYS INACTIVE",
-    property: "2BR Waterfront Residence · Dubai Marina",
-    buyer: "Tariq A. — Past Portal Enquiry",
-    timeline: "Imported from Agency CRM · Deduplicated & Eligible",
-    excerpt:
-      "Lead sat untouched since last quarter after an initial unanswered call. Leadvertize segments the contact by prior community interest and prepares an approved reactivation note.",
-    footerNote: "Suppression list & quiet-hour rules verified automatically",
+    sender: "ai",
+    label: "Leadvertize · Approved Reactivation",
+    text: "Hi Tariq — you enquired about 2BR Marina waterfront residences earlier this year. A new phase just opened with flexible handover terms. Still exploring?",
+    meta: "Sent to 114-day dormant CRM lead",
   },
   {
-    code: "02",
-    label: "Re-Engaged",
-    stamp: "HUMAN APPROVED",
-    stampTone: "clay",
-    recordId: "WAVE #02 · MANAGER SIGN-OFF",
-    property: "Personalised Outbound Note Sent",
-    buyer: "Tariq A. replied within 18 minutes",
-    timeline: "“Still exploring 2BR investment options for Q2 handover.”",
-    excerpt:
-      "No generic newsletter blast. Because the outreach referenced his actual past enquiry and verified inventory facts, the buyer re-entered the conversation.",
-    footerNote: "Automation paused immediately upon prospect reply",
+    sender: "buyer",
+    label: "Tariq A. · Past Portal Lead",
+    text: "Yes, I was! Nobody followed up with me after my first enquiry.",
+    meta: "Replied in 14 mins · automation paused",
   },
   {
-    code: "03",
-    label: "Qualified",
-    stamp: "FACT-GROUNDED AI",
-    stampTone: "ochre",
-    recordId: "INBOX · TAKEOVER READY",
-    property: "Budget: AED 2.2M–2.6M · Purpose: Investment",
-    buyer: "AI Sales Agent + Advisor Oversight",
-    timeline: "Location, unit type, budget & timeline structured",
-    excerpt:
-      "AI answered handover and service-charge FAQs strictly from approved agency documentation — escalating nothing unverified and capturing every qualification field.",
-    footerNote: "One-click human takeover available at every turn",
+    sender: "ai",
+    label: "AI Sales Agent · Verified FAQ",
+    text: "We’re here now. Are you looking for investment or end-use, and would a quick 15-minute call with our Marina advisor tomorrow work?",
+    meta: "Grounded in approved agency facts",
   },
   {
-    code: "04",
-    label: "Booked",
-    stamp: "MEETING LOCKED",
-    stampTone: "sage",
-    recordId: "CALENDAR · THU 11:00 GST",
-    property: "30-Min Private Consultation Confirmed",
-    buyer: "Handed to Senior Property Advisor",
-    timeline: "Reminder scheduled · Full transcript attached",
-    excerpt:
-      "Your advisor walks into a confirmed call with a warm, qualified investor — without having spent a dirham on fresh portal ads.",
-    footerNote: "Tracked transparently inside Revenue Operations reporting",
+    sender: "buyer",
+    label: "Tariq A. · Qualified Investor",
+    text: "Investment — budget around AED 2.4M. Book me for 11:00 AM Thursday.",
+    meta: "Budget & intent captured cleanly",
+  },
+  {
+    sender: "booked",
+    label: "Appointment Booked & Confirmed",
+    text: "Thu 11:00 AM GST · Handed to Senior Advisor with full brief",
+    meta: "Reminder scheduled",
   },
 ];
-
-const STAMP_STYLE: Record<"clay" | "ochre" | "sage", string> = {
-  clay: "border-terracotta/50 text-terracotta bg-terracotta/6",
-  ochre: "border-ochre/55 text-[#8A641F] bg-ochre/8",
-  sage: "border-sage/50 text-sage bg-sage-soft",
-};
 
 export function HeroSection({
   onBookDemo,
   pilotCohortLabel,
 }: HeroSectionProps) {
-  const [activeTab, setActiveTab] = useState(3);
-  const dossier = DOSSIER_TABS[activeTab];
+  const [visibleCount, setVisibleCount] = useState(3);
+  const isComplete = visibleCount >= CONVERSATION_STEPS.length;
+
+  const handleAdvance = () => {
+    if (isComplete) {
+      setVisibleCount(1);
+    } else {
+      setVisibleCount((prev) => Math.min(CONVERSATION_STEPS.length, prev + 1));
+    }
+  };
 
   return (
-    <section id="top" className="border-b border-rule bg-limestone">
-      <div className="mx-auto max-w-[1220px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:pb-24 lg:pt-20">
-        {/* Top Metadata Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
-          <span className="font-mono-tech text-[0.72rem] uppercase tracking-[0.14em] text-charcoal">
-            {pilotCohortLabel}
-          </span>
-          <span className="font-mono-tech hidden text-[0.72rem] uppercase tracking-[0.14em] text-stone-muted sm:inline">
-            UAE · UNITED KINGDOM · PAKISTAN
-          </span>
-        </div>
+    <section id="top" className="bg-aqua pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-16">
+      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        {/* Left Column: Energetic Editorial Pitch (7 cols) */}
+        <div className="lg:col-span-7">
+          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border-2 border-petrol/15 bg-white px-4 py-1.5 text-xs font-bold text-petrol">
+            <span
+              className="animate-pulse-coral h-2.5 w-2.5 shrink-0 rounded-full bg-coral"
+              aria-hidden="true"
+            />
+            <span className="truncate">{pilotCohortLabel}</span>
+          </div>
 
-        {/* Sculptural Full-Width Editorial Headline */}
-        <h1 className="font-editorial mt-9 max-w-[18ch] text-[2.75rem] font-medium leading-[1.01] tracking-[-0.03em] text-espresso sm:text-[4.15rem] lg:text-[5.25rem]">
-          Your best deals are{" "}
-          <span className="italic text-terracotta">already</span> sitting in
-          your CRM.
-        </h1>
+          <h1 className="font-heading mt-6 text-[2.6rem] font-bold leading-[1.04] tracking-[-0.035em] text-petrol sm:text-[3.65rem] lg:text-[4.3rem]">
+            Turn Missed Opportunities Into{" "}
+            <span className="inline-block rounded-2xl bg-lime px-3 pb-1 pt-0.5 text-petrol">
+              Revenue.
+            </span>
+          </h1>
 
-        {/* Hairline Split Grid Below Headline */}
-        <div className="mt-10 grid grid-cols-1 gap-10 border-t border-rule pt-9 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-          {/* Left Thesis Column (5 cols) */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
-            <div>
-              <p className="text-base leading-[1.72] text-charcoal sm:text-[1.08rem]">
-                Leadvertize is an AI Revenue Operations system built for real
-                estate agencies and property developers. We reactivate dormant
-                databases, qualify buyers with approved knowledge, and book
-                confirmed meetings directly onto advisor calendars.
-              </p>
+          <p className="mt-6 max-w-[35rem] text-base leading-[1.7] text-petrol/80 sm:text-[1.1rem]">
+            Leadvertize helps real estate agencies and property developers{" "}
+            <strong className="font-bold text-petrol">
+              reactivate dormant CRM leads, qualify buyers with approved facts,
+              and book confirmed appointments
+            </strong>{" "}
+            — with five connected AI engines working as one system.
+          </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onBookDemo}
-                  className="inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 bg-terracotta px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-terracotta-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso"
-                >
-                  Book a Walkthrough
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <button
+              type="button"
+              onClick={onBookDemo}
+              className="inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-petrol bg-petrol px-7 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-petrol-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+            >
+              Book a Demo
+              <ArrowRight className="h-4 w-4 text-lime" aria-hidden="true" />
+            </button>
 
-                <a
-                  href="#how-it-works"
-                  className="font-mono-tech inline-flex min-h-[52px] items-center gap-2 border border-rule bg-paper px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-espresso transition-colors hover:border-espresso"
-                >
-                  See the system
-                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+            <a
+              href="#how-it-works"
+              className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border-2 border-petrol bg-white px-7 py-3 text-sm font-bold text-petrol transition-all hover:-translate-y-0.5 hover:bg-lime"
+            >
+              See How It Works
+            </a>
+          </div>
+
+          {/* Crisp Proof Row */}
+          <div className="mt-9 grid max-w-[540px] grid-cols-3 gap-3 sm:gap-4">
+            <div className="rounded-2xl bg-white p-4 shadow-card-aqua">
+              <strong className="font-heading block text-2xl font-bold text-petrol sm:text-3xl">
+                50
+              </strong>
+              <span className="mt-1 block text-xs font-semibold leading-snug text-petrol-muted">
+                Real estate firms worked with
+              </span>
             </div>
-
-            {/* Quiet Architectural Spec List */}
-            <div className="grid grid-cols-3 gap-4 border-t border-rule pt-6">
-              <div>
-                <strong className="font-editorial block text-3xl font-semibold text-espresso">
-                  50
-                </strong>
-                <span className="font-mono-tech mt-1 block text-[0.66rem] uppercase tracking-[0.1em] text-stone-muted">
-                  Property firms
-                </span>
-              </div>
-              <div>
-                <strong className="font-editorial block text-3xl font-semibold text-espresso">
-                  8 yrs
-                </strong>
-                <span className="font-mono-tech mt-1 block text-[0.66rem] uppercase tracking-[0.1em] text-stone-muted">
-                  RevOps field work
-                </span>
-              </div>
-              <div>
-                <strong className="font-editorial block text-3xl font-semibold text-espresso">
-                  05
-                </strong>
-                <span className="font-mono-tech mt-1 block text-[0.66rem] uppercase tracking-[0.1em] text-stone-muted">
-                  Linked engines
-                </span>
-              </div>
+            <div className="rounded-2xl bg-white p-4 shadow-card-aqua">
+              <strong className="font-heading block text-2xl font-bold text-petrol sm:text-3xl">
+                8 yrs
+              </strong>
+              <span className="mt-1 block text-xs font-semibold leading-snug text-petrol-muted">
+                Marketing &amp; RevOps experience
+              </span>
+            </div>
+            <div className="rounded-2xl bg-white p-4 shadow-card-aqua">
+              <strong className="font-heading block text-2xl font-bold text-petrol sm:text-3xl">
+                5
+              </strong>
+              <span className="mt-1 block text-xs font-semibold leading-snug text-petrol-muted">
+                Connected AI engines
+              </span>
             </div>
           </div>
 
-          {/* Right Column (7 cols): Tactile Real Estate Recovery Dossier */}
-          <div className="lg:col-span-7">
-            <div
-              role="region"
-              aria-label="Illustrative Lead Recovery Dossier"
-              className="shadow-folio border border-espresso/15 bg-paper"
-            >
-              {/* Index Tabs like Physical File Folder Dividers */}
-              <div
-                role="tablist"
-                aria-label="Inspect stages of a recovered lead"
-                className="grid grid-cols-4 border-b border-rule bg-sand/55"
-              >
-                {DOSSIER_TABS.map((tab, idx) => {
-                  const selected = idx === activeTab;
-                  return (
-                    <button
-                      key={tab.code}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setActiveTab(idx)}
-                      className={`flex cursor-pointer flex-col items-start border-r border-rule px-3 py-3 text-left transition-colors last:border-r-0 sm:px-4 sm:py-3.5 ${
-                        selected
-                          ? "bg-paper text-espresso"
-                          : "text-stone-muted hover:bg-paper/60 hover:text-espresso"
-                      }`}
-                    >
-                      <span
-                        className={`font-mono-tech text-[0.65rem] font-semibold ${
-                          selected ? "text-terracotta" : "text-stone-muted"
-                        }`}
-                      >
-                        [{tab.code}]
-                      </span>
-                      <span className="mt-0.5 text-xs font-bold sm:text-[0.82rem]">
-                        {tab.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+          <p className="mt-4 text-xs font-semibold text-petrol-muted">
+            Launching in Dubai, UAE → Expanding to the United Kingdom &amp; Pakistan.
+          </p>
+        </div>
 
-              {/* Dossier Sheet Body */}
-              <div key={dossier.code} role="tabpanel" className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-rule pb-4">
-                  <span className="font-mono-tech text-[0.7rem] uppercase tracking-[0.12em] text-stone-muted">
-                    {dossier.recordId}
-                  </span>
-                  <span
-                    className={`font-mono-tech border px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] ${STAMP_STYLE[dossier.stampTone]}`}
-                  >
-                    {dossier.stamp}
-                  </span>
-                </div>
-
-                <div className="mt-5">
-                  <h2 className="font-editorial text-2xl font-medium text-espresso sm:text-[1.75rem]">
-                    {dossier.property}
-                  </h2>
-                  <p className="mt-1 text-sm font-semibold text-charcoal">
-                    {dossier.buyer}
-                  </p>
-                </div>
-
-                <div className="mt-5 border-l-2 border-terracotta bg-limestone/70 px-4 py-3 text-sm font-medium text-espresso">
-                  {dossier.timeline}
-                </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-charcoal">
-                  {dossier.excerpt}
-                </p>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sage">
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    {dossier.footerNote}
-                  </span>
-                  <span className="font-mono-tech text-[0.65rem] uppercase tracking-wider text-stone-muted">
-                    Illustrative Concept
+        {/* Right Column: Interactive Petrol Phone Conversation Recovery Card (5 cols) */}
+        <div className="lg:col-span-5">
+          <div
+            role="region"
+            aria-label="Illustrative dormant lead reactivation conversation"
+            className="shadow-petrol rounded-[36px] bg-petrol p-5 text-white sm:p-6"
+          >
+            {/* Device Header */}
+            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3.5">
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-petrol">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="leading-tight">
+                  <strong className="font-heading block text-sm font-bold text-white">
+                    Lead Recovery Thread
+                  </strong>
+                  <span className="text-[0.7rem] text-aqua/75">
+                    Human-approved · Takeover ready
                   </span>
                 </div>
               </div>
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-[0.68rem] font-bold text-lime">
+                {visibleCount}/{CONVERSATION_STEPS.length}
+              </span>
             </div>
+
+            {/* Interactive Message Stream */}
+            <ol className="flex min-h-[345px] flex-col justify-end gap-2.5">
+              {CONVERSATION_STEPS.slice(0, visibleCount).map((msg, idx) => {
+                if (msg.sender === "booked") {
+                  return (
+                    <li
+                      key={idx}
+                      className="mt-1 flex items-center justify-center gap-2.5 rounded-2xl bg-coral px-4 py-3 text-left text-petrol"
+                    >
+                      <CalendarCheck2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      <div className="leading-tight">
+                        <strong className="font-heading block text-xs font-bold uppercase tracking-wide">
+                          {msg.label}
+                        </strong>
+                        <span className="mt-0.5 block text-xs font-semibold text-petrol/90">
+                          {msg.text}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                }
+
+                const isBuyer = msg.sender === "buyer";
+                return (
+                  <li
+                    key={idx}
+                    className={`max-w-[90%] px-4 py-3 text-petrol ${
+                      isBuyer
+                        ? "self-end rounded-[22px_22px_6px_22px] bg-lime"
+                        : "self-start rounded-[22px_22px_22px_6px] bg-white"
+                    }`}
+                  >
+                    <span className="block text-[0.64rem] font-bold uppercase tracking-wider text-petrol/60">
+                      {msg.label}
+                    </span>
+                    <p className="mt-1 text-[0.84rem] font-medium leading-snug">
+                      {msg.text}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+
+            {/* Interactive Step Button */}
+            <button
+              type="button"
+              onClick={handleAdvance}
+              className="mt-5 flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-lime px-5 text-sm font-bold text-petrol transition-colors hover:bg-lime-hover"
+            >
+              {isComplete ? (
+                <>
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Replay conversation
+                </>
+              ) : (
+                <>
+                  Send next message
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </>
+              )}
+            </button>
+
+            <p className="mt-3 text-center text-[0.72rem] text-aqua/70">
+              Illustrative conversation — showing how dormant leads convert.
+            </p>
           </div>
         </div>
       </div>

@@ -9,14 +9,12 @@ interface BrandLogoProps {
 export function BrandLogo({
   compact = false,
   tone = "light",
-  idSuffix = "nav",
 }: BrandLogoProps) {
-  const size = compact ? 30 : 34;
+  const size = compact ? 32 : 38;
   const isDarkBg = tone === "dark";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
-      {/* Geometric L-node brand mark harmonized cleanly with the editorial palette */}
       <svg
         width={size}
         height={size}
@@ -25,44 +23,47 @@ export function BrandLogo({
         aria-hidden="true"
         className="shrink-0"
       >
+        <rect
+          x="2"
+          y="2"
+          width="44"
+          height="44"
+          rx="13"
+          fill={isDarkBg ? "#173843" : "#0B2027"}
+        />
         <path
-          d="M11 8v27a5 5 0 0 0 5 5h23"
-          stroke={isDarkBg ? "#FAF8F3" : "#141413"}
-          strokeWidth="5.8"
+          d="M14 12v19a4 4 0 0 0 4 4h17"
+          stroke="#FFFFFF"
+          strokeWidth="4.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d="M16 33 L26.5 22.5 L36.5 13"
-          stroke={isDarkBg ? "#E87A5D" : "#C84B31"}
-          strokeWidth="3.4"
+          d="M19.5 29.5 L26.5 22.5 L33.5 15.5"
+          stroke="#C8F560"
+          strokeWidth="3"
           strokeLinecap="round"
-          opacity="0.55"
+          opacity="0.7"
         />
-        <circle cx="16" cy="33" r="4.3" fill={isDarkBg ? "#FAF8F3" : "#141413"} />
-        <circle cx="26.5" cy="22.5" r="4.4" fill="#B68A3A" />
-        <circle
-          cx="36.5"
-          cy="13"
-          r="5"
-          fill={isDarkBg ? "#E87A5D" : "#C84B31"}
-        />
+        <circle cx="19.5" cy="29.5" r="3.2" fill="#D9EEF0" />
+        <circle cx="26.5" cy="22.5" r="3.3" fill="#C8F560" />
+        <circle cx="33.5" cy="15.5" r="3.8" fill="#FF6B4A" />
       </svg>
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-editorial text-[1.22rem] font-semibold tracking-[-0.02em] ${
-            isDarkBg ? "text-paper" : "text-espresso"
+          className={`font-heading text-[1.18rem] font-bold tracking-[-0.02em] ${
+            isDarkBg ? "text-white" : "text-petrol"
           }`}
         >
           Leadvertize
         </span>
         <span
-          className={`font-mono-tech mt-0.5 text-[0.55rem] uppercase tracking-[0.22em] ${
-            isDarkBg ? "text-stone-400" : "text-stone-muted"
+          className={`mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.18em] ${
+            isDarkBg ? "text-lime" : "text-coral-deep"
           }`}
         >
-          RevOps · Real Estate
+          Revenue Operations
         </span>
       </span>
     </span>
