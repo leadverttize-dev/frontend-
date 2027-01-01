@@ -17,11 +17,14 @@ import {
   type CompanyType,
   type DemoRequestSuccess,
   type LandingConfig,
+  type PlanInterest,
   type TargetMarket,
 } from "@/lib/api";
 
 interface BookDemoSectionProps {
   config: LandingConfig;
+  planInterest: PlanInterest;
+  onPlanInterestChange: (plan: PlanInterest) => void;
 }
 
 interface FormState {
@@ -54,6 +57,14 @@ const MARKETS: { value: TargetMarket; label: string }[] = [
   { value: "other", label: "Other" },
 ];
 
+const PLAN_OPTIONS: { value: PlanInterest; label: string }[] = [
+  { value: "starter", label: "Starter" },
+  { value: "growth", label: "Growth" },
+  { value: "professional", label: "Professional" },
+  { value: "enterprise", label: "Enterprise" },
+  { value: "undecided", label: "Not sure yet" },
+];
+
 const COMMON_TIMEZONES = [
   "Asia/Dubai",
   "Europe/London",
@@ -69,7 +80,11 @@ function getTomorrowIsoDate(): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function BookDemoSection({ config }: BookDemoSectionProps) {
+export function BookDemoSection({
+  config,
+  planInterest,
+  onPlanInterestChange,
+}: BookDemoSectionProps) {
   const [step, setStep] = useState<1 | 2>(1);
   const [form, setForm] = useState<FormState>({
     fullName: "",
@@ -179,7 +194,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
       companyName: form.companyName,
       companyType: form.companyType,
       market: form.market,
-      planInterest: "undecided",
+      planInterest,
       databaseSize: form.databaseSize || undefined,
       preferredDate: form.preferredDate || undefined,
       preferredTimeSlot: form.preferredTimeSlot || undefined,
@@ -352,6 +367,14 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     <span className="text-petrol-muted">Email</span>
                     <strong className="text-petrol">
                       {confirmation.data.email}
+                    </strong>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-petrol-muted">Plan interest</span>
+                    <strong className="text-petrol">
+                      {PLAN_OPTIONS.find(
+                        (option) => option.value === confirmation.data.planInterest
+                      )?.label ?? confirmation.data.planInterest}
                     </strong>
                   </div>
                   {confirmation.data.preferredDate && (
@@ -589,6 +612,39 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               key={option.value}
                               type="button"
                               onClick={() => updateField("market", option.value)}
+                              className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                                active
+                                  ? "border-petrol-fixed bg-petrol-fixed text-white"
+                                  : "border-line bg-inner text-petrol hover:border-petrol/30"
+                              }`}
+                            >
+                              {option.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span
+                        id="demo-planInterest-label"
+                        className="mb-2 block text-xs font-semibold text-petrol"
+                      >
+                        Plan Interest
+                      </span>
+                      <div
+                        role="group"
+                        aria-labelledby="demo-planInterest-label"
+                        className="flex flex-wrap gap-2"
+                      >
+                        {PLAN_OPTIONS.map((option) => {
+                          const active = planInterest === option.value;
+                          return (
+                            <button
+                              key={option.value}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => onPlanInterestChange(option.value)}
                               className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
                                   ? "border-petrol-fixed bg-petrol-fixed text-white"

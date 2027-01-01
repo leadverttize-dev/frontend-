@@ -12,6 +12,7 @@ const LINKS = [
   { id: "product", label: "Product", href: "#product" },
   { id: "why", label: "Why Leadvertize", href: "#why" },
   { id: "how-it-works", label: "How It Works", href: "#how-it-works" },
+  { id: "pricing", label: "Pricing", href: "#pricing" },
   { id: "story", label: "Founder", href: "#story" },
 ];
 
@@ -34,7 +35,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
           : "border-b border-transparent bg-transparent py-4 lg:py-5"
       }`}
     >
-      <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-6 px-5 sm:px-7">
+      <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-4 px-5 sm:px-7">
         <a
           href="#top"
           aria-label="Leadvertize home"
@@ -51,18 +52,18 @@ export function Navbar({ onBookDemo }: NavbarProps) {
             <a
               key={link.id}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-petrol-muted transition-colors hover:text-petrol"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-petrol-muted transition-colors hover:text-petrol"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           <button
             type="button"
             onClick={onBookDemo}
-            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-4.5 py-2 text-sm font-semibold text-white transition-all hover:bg-petrol-fixed-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-petrol-fixed px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-petrol-fixed-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
           >
             Book a Demo
             <ArrowRight className="h-3.5 w-3.5 text-lime" aria-hidden="true" />

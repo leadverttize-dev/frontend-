@@ -34,6 +34,9 @@ export function Footer() {
             >
               How It Works
             </a>
+            <a href="#pricing" className="transition-colors hover:text-petrol">
+              Pricing
+            </a>
             <a href="#story" className="transition-colors hover:text-petrol">
               Founder
             </a>

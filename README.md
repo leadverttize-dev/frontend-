@@ -24,12 +24,13 @@ Open `http://localhost:3000` (with the Express backend running on `http://localh
 ## Design & Architecture
 
 - **Brand Palette:** Pure white page with soft ice-aqua surfaces (`#EEF7F8`, `#E3F1F3`), deep Petrol ink (`#0B2027`), Lime accent (`#C8F560`), and Coral accent (`#FF6B4A`). Fonts: Space Grotesk (headings) + Plus Jakarta Sans (body).
-- **Focused, Uncluttered 5-Section Flow:**
+- **Focused, Uncluttered 6-Section Flow:**
   1. **Hero (`HeroSection.tsx`)** — Positioning, trust strip, and an interactive 3-tab product workspace preview (Dormant Leads / AI Sales Inbox / Booked Meetings).
   2. **Why Leadvertize (`ValueSection.tsx`)** — Today (Manual) vs. With Leadvertize comparison switcher.
   3. **How It Works (`PlatformSection.tsx`)** — 4-stage interactive workflow (Connect & Segment → Draft & Approve → Qualify & Handoff → Book & Measure) plus the "Five connected engines" dark band.
-  4. **Operator Trust (`TrustSection.tsx`)** — Founder story card with verified experience highlights.
-  5. **2-Step Book a Demo (`BookDemoSection.tsx`)** — Progressive 2-step booking form with pill selectors, timezone detection, and live Express backend integration.
+  4. **Pricing (`PricingSection.tsx`)** — 4 subscription tiers (Starter $149, Growth $299 — Most Popular, Professional $599, Enterprise Custom) with proposed-pricing disclaimer; each CTA pre-selects that plan interest and scrolls to the demo form.
+  5. **Operator Trust (`TrustSection.tsx`)** — Founder story card with verified experience highlights.
+  6. **2-Step Book a Demo (`BookDemoSection.tsx`)** — Progressive 2-step booking form with pill selectors (including plan interest and database size), timezone detection, and live Express backend integration.
 - **Landing Assistant (`ChatWidget.tsx`)** — Floating guardrailed chat widget wired to `POST /api/v1/chat`.
 
 ## Backend Integration
