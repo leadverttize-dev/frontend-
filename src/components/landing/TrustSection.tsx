@@ -9,15 +9,15 @@ export function TrustSection() {
       className="border-b border-line bg-surface px-5 py-20 sm:px-7 md:py-28"
     >
       <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-10 rounded-2xl border border-line bg-card p-6 sm:p-10 lg:grid-cols-12 lg:gap-14">
-        {/* Clean Framed Portrait (4 cols) */}
+        {/* Clean Framed Cutout Portrait (4 cols) */}
         <div className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:max-w-none">
-          <div className="shadow-card-clean relative aspect-[4/4.6] overflow-hidden rounded-2xl border border-line bg-surface">
+          <div className="shadow-card-clean relative aspect-square overflow-hidden rounded-2xl border border-line bg-inner">
             <Image
-              src="/images/murad-butt.jpg"
+              src="/images/murad-butt.png"
               alt="Murad Butt, Founder and CEO of Leadvertize"
               fill
               sizes="(max-width: 1024px) 300px, 32vw"
-              className="object-cover object-[center_18%]"
+              className="object-contain object-bottom px-2 pt-4"
             />
           </div>
           <div className="mt-3.5 text-center lg:text-left">
