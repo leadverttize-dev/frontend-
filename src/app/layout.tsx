@@ -17,7 +17,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F9FCFC",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F9FCFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#071419" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -34,6 +37,19 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var saved = localStorage.getItem('leadvertize-theme');
+    if (saved === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      // Keep crisp light as default unless user explicitly switches
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,12 +58,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen bg-surface text-petrol antialiased selection:bg-lime/60 selection:text-petrol">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-surface text-petrol antialiased transition-colors duration-200 selection:bg-lime/60 selection:text-petrol-fixed">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-petrol focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-petrol-fixed focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           Skip to content
         </a>

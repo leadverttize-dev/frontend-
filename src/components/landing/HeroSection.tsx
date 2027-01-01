@@ -155,7 +155,7 @@ export function HeroSection({
       >
         <div className="mx-auto max-w-[1040px]">
           <div className="mx-auto max-w-[780px] text-center">
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-petrol-muted shadow-2xs">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-petrol-muted shadow-2xs dark:bg-card/90">
               <span
                 className="h-2 w-2 shrink-0 rounded-full bg-coral"
                 aria-hidden="true"
@@ -165,14 +165,7 @@ export function HeroSection({
 
             <h1 className="font-heading mt-6 text-balance text-[38px] font-bold leading-[1.06] tracking-[-1.5px] text-petrol md:text-[56px] md:tracking-[-2.2px] lg:text-[64px]">
               Stop losing cold leads.{" "}
-              <em
-                className="not-italic"
-                style={{
-                  background: "rgba(200, 245, 96, 0.55)",
-                  borderRadius: "8px",
-                  padding: "0 8px",
-                }}
-              >
+              <em className="hero-highlight not-italic">
                 Start booking revenue
               </em>
               .
@@ -188,15 +181,18 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onBookDemo}
-                className="inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol px-7 py-3 text-sm font-semibold text-white shadow-card-clean transition-all hover:-translate-y-0.5 hover:bg-petrol-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+                className="inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-7 py-3 text-sm font-semibold text-white shadow-card-clean transition-all hover:-translate-y-0.5 hover:bg-petrol-fixed-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:bg-lime dark:text-petrol-fixed dark:hover:bg-lime/90"
               >
                 Book a Demo
-                <ArrowRight className="h-4 w-4 text-lime" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 text-lime dark:text-petrol-fixed"
+                  aria-hidden="true"
+                />
               </button>
 
               <a
                 href="#product"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 text-sm font-semibold text-petrol shadow-2xs transition-all hover:-translate-y-0.5 hover:border-petrol/25"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 text-sm font-semibold text-petrol shadow-2xs transition-all hover:-translate-y-0.5 hover:border-petrol/25 dark:bg-card"
               >
                 See the Workspace
               </a>
@@ -208,7 +204,7 @@ export function HeroSection({
             <div
               role="region"
               aria-label="Illustrative Leadvertize Revenue Operations Workspace"
-              className="shadow-window overflow-hidden rounded-2xl border border-line bg-white"
+              className="shadow-window overflow-hidden rounded-2xl border border-line bg-white dark:bg-card"
             >
               {/* Minimal Application Window Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
@@ -227,7 +223,7 @@ export function HeroSection({
                 <div
                   role="tablist"
                   aria-label="Workspace views"
-                  className="inline-flex rounded-lg border border-line bg-white p-0.5 text-xs font-semibold"
+                  className="inline-flex rounded-lg border border-line bg-white p-0.5 text-xs font-semibold dark:bg-card"
                 >
                   {WORKSPACE_TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -241,7 +237,7 @@ export function HeroSection({
                         onClick={() => setActiveTab(tab.id)}
                         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${
                           active
-                            ? "bg-petrol text-white"
+                            ? "bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
                             : "text-petrol-muted hover:text-petrol"
                         }`}
                       >
@@ -293,7 +289,7 @@ export function HeroSection({
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-1 text-[0.7rem] font-semibold ${
                             row.highlight === "lime"
-                              ? "bg-lime-soft text-petrol"
+                              ? "bg-lime-soft text-petrol dark:text-lime"
                               : row.highlight === "coral"
                                 ? "bg-coral/12 text-coral-deep"
                                 : "bg-surface text-petrol-muted ring-1 ring-line"
@@ -315,7 +311,7 @@ export function HeroSection({
                     <h3 className="font-heading mt-1.5 text-base font-bold text-petrol">
                       {current.sideTitle}
                     </h3>
-                    <p className="mt-3 rounded-xl border border-line bg-white p-4 text-sm leading-relaxed text-petrol/90">
+                    <p className="mt-3 rounded-xl border border-line bg-white p-4 text-sm leading-relaxed text-petrol/90 dark:bg-card">
                       {current.sideBody}
                     </p>
                   </div>
@@ -339,7 +335,7 @@ export function HeroSection({
       </section>
 
       {/* Clean TezAds-style Trust Strip (border-y bg-white) */}
-      <div className="border-y border-line bg-white py-9">
+      <div className="border-y border-line bg-white py-9 dark:bg-card">
         <div className="mx-auto grid max-w-[1040px] grid-cols-2 gap-6 px-5 text-center sm:px-7 md:grid-cols-4">
           <div>
             <strong className="font-heading block text-2xl font-bold text-petrol sm:text-[1.7rem]">

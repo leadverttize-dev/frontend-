@@ -77,7 +77,7 @@ export function ValueSection() {
           <div
             role="tablist"
             aria-label="Compare manual operations with Leadvertize"
-            className="inline-flex rounded-xl border border-line bg-white p-1 text-xs font-semibold shadow-2xs"
+            className="inline-flex rounded-xl border border-line bg-white p-1 text-xs font-semibold shadow-2xs dark:bg-card"
           >
             <button
               type="button"
@@ -86,7 +86,7 @@ export function ValueSection() {
               onClick={() => setMode("before")}
               className={`cursor-pointer rounded-lg px-4 py-2 transition-colors ${
                 mode === "before"
-                  ? "bg-petrol text-white"
+                  ? "bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
                   : "text-petrol-muted hover:text-petrol"
               }`}
             >
@@ -99,7 +99,7 @@ export function ValueSection() {
               onClick={() => setMode("after")}
               className={`cursor-pointer rounded-lg px-4 py-2 transition-colors ${
                 mode === "after"
-                  ? "bg-petrol text-white"
+                  ? "bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
                   : "text-petrol-muted hover:text-petrol"
               }`}
             >
@@ -115,7 +115,7 @@ export function ValueSection() {
             return (
               <article
                 key={item.title}
-                className="shadow-card-clean flex flex-col rounded-2xl border border-line bg-white p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol/20"
+                className="shadow-card-clean flex flex-col rounded-2xl border border-line bg-white p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol/20 dark:bg-card"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-petrol">
@@ -124,7 +124,7 @@ export function ValueSection() {
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold ${
                       mode === "after"
-                        ? "bg-lime-soft text-petrol"
+                        ? "bg-lime-soft text-petrol dark:text-lime"
                         : "bg-coral/12 text-coral-deep"
                     }`}
                   >

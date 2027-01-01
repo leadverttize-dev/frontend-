@@ -234,8 +234,8 @@ export function PlatformSection() {
                   onClick={() => setActiveIdx(idx)}
                   className={`flex cursor-pointer flex-col rounded-xl border p-4 text-left transition-all ${
                     selected
-                      ? "border-petrol bg-white shadow-card-clean"
-                      : "border-line bg-white/60 text-petrol-muted hover:border-petrol/25 hover:bg-white"
+                      ? "border-petrol bg-white shadow-card-clean dark:border-lime/55 dark:bg-card"
+                      : "border-line bg-white/60 text-petrol-muted hover:border-petrol/25 hover:bg-white dark:bg-card/60 dark:hover:bg-card"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -265,7 +265,7 @@ export function PlatformSection() {
           <div
             key={stage.id}
             role="tabpanel"
-            className="shadow-window mt-5 grid grid-cols-1 gap-8 rounded-2xl border border-line bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
+            className="shadow-window mt-5 grid grid-cols-1 gap-8 rounded-2xl border border-line bg-white p-6 sm:p-8 dark:bg-card lg:grid-cols-12 lg:items-center lg:p-10"
           >
             <div className="lg:col-span-6">
               <span className="text-xs font-bold uppercase tracking-[0.12em] text-coral-deep">
@@ -284,7 +284,7 @@ export function PlatformSection() {
                     key={bullet}
                     className="flex items-start gap-2.5 text-sm text-petrol"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime-soft text-petrol">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime-soft text-petrol dark:text-lime">
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                     </span>
                     <span>{bullet}</span>
@@ -298,7 +298,7 @@ export function PlatformSection() {
                 <strong className="font-heading text-sm font-bold text-petrol">
                   {stage.previewTitle}
                 </strong>
-                <span className="rounded-md bg-white px-2.5 py-0.5 text-[0.7rem] font-semibold text-petrol ring-1 ring-line">
+                <span className="rounded-md bg-white px-2.5 py-0.5 text-[0.7rem] font-semibold text-petrol ring-1 ring-line dark:bg-card">
                   {stage.previewBadge}
                 </span>
               </div>
@@ -307,7 +307,7 @@ export function PlatformSection() {
                 {stage.previewItems.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-start justify-between gap-3 rounded-lg border border-line bg-white p-3.5"
+                    className="flex items-start justify-between gap-3 rounded-lg border border-line bg-white p-3.5 dark:bg-card"
                   >
                     <div className="min-w-0">
                       <strong className="block text-xs font-semibold text-petrol sm:text-sm">
@@ -317,7 +317,7 @@ export function PlatformSection() {
                         {item.meta}
                       </span>
                     </div>
-                    <span className="shrink-0 rounded-full bg-lime-soft px-2.5 py-0.5 text-[0.68rem] font-semibold text-petrol">
+                    <span className="shrink-0 rounded-full bg-lime-soft px-2.5 py-0.5 text-[0.68rem] font-semibold text-petrol dark:text-lime">
                       {item.status}
                     </span>
                   </div>
@@ -334,7 +334,7 @@ export function PlatformSection() {
       </section>
 
       {/* TezAds-inspired Dark 60px-Grid Contrast Band: 5 Connected Engines */}
-      <section className="bg-dark-grid-60 bg-petrol px-5 py-16 text-white sm:px-7 md:py-22">
+      <section className="bg-dark-grid-60 border-y border-white/8 bg-petrol-fixed px-5 py-16 text-white sm:px-7 md:py-22">
         <div className="mx-auto max-w-[1120px]">
           <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
             <div>
