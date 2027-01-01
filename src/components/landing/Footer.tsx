@@ -5,101 +5,47 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-obsidian py-14 text-slate-300">
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
-        <div className="flex flex-col justify-between gap-10 lg:flex-row">
-          <div className="max-w-sm">
+    <footer className="border-t border-line bg-mist py-12">
+      <div className="mx-auto max-w-[1140px] px-5 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
             <a href="#top" aria-label="Leadvertize home">
-              <BrandLogo compact tone="dark" idSuffix="footer" />
+              <BrandLogo compact idSuffix="footer" />
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-muted sm:text-sm">
               AI-powered Revenue Operations for real estate agencies and property
-              developers. Turn missed opportunities into revenue.
+              developers.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:gap-16">
-            <div>
-              <h4 className="font-display text-sm font-extrabold text-white">
-                Platform
-              </h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                <li>
-                  <a href="#engines" className="transition-colors hover:text-emerald-300">
-                    Five Engines
-                  </a>
-                </li>
-                <li>
-                  <a href="#workflow" className="transition-colors hover:text-emerald-300">
-                    Workflow
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="transition-colors hover:text-emerald-300">
-                    Pricing
-                  </a>
-                </li>
-                <li>
-                  <a href="#roadmap" className="transition-colors hover:text-emerald-300">
-                    Roadmap
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-display text-sm font-extrabold text-white">
-                Company
-              </h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                <li>
-                  <a href="#problem" className="transition-colors hover:text-emerald-300">
-                    The Bottleneck
-                  </a>
-                </li>
-                <li>
-                  <a href="#founder" className="transition-colors hover:text-emerald-300">
-                    Founder
-                  </a>
-                </li>
-                <li>
-                  <a href="#book-demo" className="transition-colors hover:text-emerald-300">
-                    Book a Demo
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-display text-sm font-extrabold text-white">
-                Markets
-              </h4>
-              <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                <li>
-                  <a href="#top" className="transition-colors hover:text-emerald-300">
-                    Dubai, UAE
-                  </a>
-                </li>
-                <li>
-                  <a href="#founder" className="transition-colors hover:text-emerald-300">
-                    United Kingdom
-                  </a>
-                </li>
-                <li>
-                  <a href="#founder" className="transition-colors hover:text-emerald-300">
-                    Pakistan
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-muted"
+          >
+            <a href="#why" className="transition-colors hover:text-brand-blue">
+              Why Leadvertize
+            </a>
+            <a
+              href="#how-it-works"
+              className="transition-colors hover:text-brand-blue"
+            >
+              How It Works
+            </a>
+            <a href="#story" className="transition-colors hover:text-brand-blue">
+              About
+            </a>
+            <a
+              href="#book-demo"
+              className="transition-colors hover:text-brand-blue"
+            >
+              Book a Demo
+            </a>
+          </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:text-sm">
+        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center">
           <span>© {year} Leadvertize. Founded by Murad Butt.</span>
-          <span className="font-serif text-base italic text-emerald-300/90">
-            From managing leads to managing revenue.
-          </span>
+          <span>Turn Missed Opportunities Into Revenue.</span>
         </div>
       </div>
     </footer>

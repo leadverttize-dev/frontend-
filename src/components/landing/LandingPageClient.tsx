@@ -5,22 +5,17 @@ import {
   DEFAULT_LANDING_CONFIG,
   fetchLandingConfig,
   type LandingConfig,
-  type PlanInterest,
 } from "@/lib/api";
 import { BookDemoSection } from "./BookDemoSection";
-import { EnginesSection } from "./EnginesSection";
 import { Footer } from "./Footer";
-import { FounderSection } from "./FounderSection";
 import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
-import { PricingSection } from "./PricingSection";
-import { ProblemSection } from "./ProblemSection";
-import { RoadmapSection } from "./RoadmapSection";
-import { WorkflowSection } from "./WorkflowSection";
+import { PlatformSection } from "./PlatformSection";
+import { TrustSection } from "./TrustSection";
+import { ValueSection } from "./ValueSection";
 
 export function LandingPageClient() {
   const [config, setConfig] = useState<LandingConfig>(DEFAULT_LANDING_CONFIG);
-  const [selectedPlan, setSelectedPlan] = useState<PlanInterest>("undecided");
 
   useEffect(() => {
     let active = true;
@@ -39,33 +34,18 @@ export function LandingPageClient() {
     }
   }, []);
 
-  const handleSelectPlan = useCallback(
-    (plan: PlanInterest) => {
-      setSelectedPlan(plan);
-      scrollToDemo();
-    },
-    [scrollToDemo]
-  );
-
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div className="flex min-h-screen flex-col bg-white">
       <Navbar onBookDemo={scrollToDemo} />
       <main id="main-content" className="flex-1">
         <HeroSection
           onBookDemo={scrollToDemo}
           pilotCohortLabel={config.pilot.cohortLabel}
         />
-        <ProblemSection />
-        <EnginesSection />
-        <WorkflowSection />
-        <FounderSection />
-        <PricingSection onSelectPlan={handleSelectPlan} />
-        <RoadmapSection />
-        <BookDemoSection
-          config={config}
-          selectedPlan={selectedPlan}
-          onPlanChange={setSelectedPlan}
-        />
+        <ValueSection />
+        <PlatformSection />
+        <TrustSection />
+        <BookDemoSection config={config} />
       </main>
       <Footer />
     </div>

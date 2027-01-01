@@ -11,12 +11,14 @@ export function BrandLogo({
   tone = "light",
   idSuffix = "nav",
 }: BrandLogoProps) {
-  const gradId = `leadvertize-em-${idSuffix}`;
-  const size = compact ? 34 : 38;
+  const lGradId = `leadvertize-l-${idSuffix}`;
+  const pathGradId = `leadvertize-path-${idSuffix}`;
+  const size = compact ? 34 : 40;
   const isDarkBg = tone === "dark";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
+      {/* Faithful vector mark matching the Leadvertize brand logo */}
       <svg
         width={size}
         height={size}
@@ -27,55 +29,66 @@ export function BrandLogo({
       >
         <defs>
           <linearGradient
-            id={gradId}
-            x1="4"
-            y1="44"
-            x2="44"
-            y2="4"
+            id={lGradId}
+            x1="10"
+            y1="8"
+            x2="38"
+            y2="40"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor={isDarkBg ? "#34D399" : "#0B1215"} />
-            <stop offset="0.55" stopColor="#059669" />
-            <stop offset="1" stopColor="#C89B3C" />
+            <stop offset="0%" stopColor="#2F76F6" />
+            <stop offset="52%" stopColor="#143A78" />
+            <stop offset="100%" stopColor="#2F76F6" />
+          </linearGradient>
+          <linearGradient
+            id={pathGradId}
+            x1="15"
+            y1="33"
+            x2="36"
+            y2="13"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#6BA0FA" />
+            <stop offset="55%" stopColor="#5BB0D8" />
+            <stop offset="100%" stopColor="#3BBAB6" />
           </linearGradient>
         </defs>
-        <rect
-          x="2"
-          y="2"
-          width="44"
-          height="44"
-          rx="12"
-          fill={isDarkBg ? "rgba(255,255,255,0.06)" : "#0B1215"}
-          stroke={isDarkBg ? "rgba(255,255,255,0.14)" : "none"}
-        />
+
+        {/* Rounded L frame */}
         <path
-          d="M14 12v20a3 3 0 0 0 3 3h18"
-          stroke="#FFFFFF"
-          strokeWidth="4.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M19 29 L26 22 L33 15"
-          stroke={`url(#${gradId})`}
-          strokeWidth="2.8"
+          d="M11 8v27a5 5 0 0 0 5 5h23"
+          stroke={`url(#${lGradId})`}
+          strokeWidth="6.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="19" cy="29" r="3" fill="#34D399" />
-        <circle cx="26" cy="22" r="3" fill="#10B981" />
-        <circle cx="33.5" cy="14.5" r="3.4" fill="#E5B95C" />
+
+        {/* Rising connector bar */}
+        <path
+          d="M16 33 L26.5 22.5 L36.5 13"
+          stroke={`url(#${pathGradId})`}
+          strokeWidth="3.8"
+          strokeLinecap="round"
+          opacity="0.72"
+        />
+
+        {/* 3 rising brand nodes: Royal Blue -> Ocean Blue -> Vibrant Teal */}
+        <circle cx="16" cy="33" r="4.5" fill="#2F76F6" />
+        <circle cx="26.5" cy="22.5" r="4.6" fill="#2B95C6" />
+        <circle cx="36.5" cy="13" r="5.2" fill="#139E9B" />
       </svg>
+
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[1.1rem] font-extrabold tracking-[0.02em] ${
-            isDarkBg ? "text-white" : "text-obsidian"
+          className={`font-display text-[1.15rem] font-extrabold tracking-[0.015em] ${
+            isDarkBg ? "text-white" : "text-ink"
           }`}
         >
           LEADVERTIZE
         </span>
         <span
-          className={`mt-1 text-[0.56rem] font-bold uppercase tracking-[0.22em] ${
-            isDarkBg ? "text-emerald-400" : "text-emerald-deep"
+          className={`mt-1 text-[0.56rem] font-bold uppercase tracking-[0.21em] ${
+            isDarkBg ? "text-brand-teal-light" : "text-brand-teal"
           }`}
         >
           Revenue Operations

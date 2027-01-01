@@ -2,7 +2,7 @@
 
 Next.js (App Router) + React + Tailwind CSS frontend for **Leadvertize — AI-Powered Revenue Operations for Real Estate**.
 
-> **Scope note:** This repository implements only the public **Landing Page** (`src/app/page.tsx`) with all landing components isolated under `src/components/landing/`, so teammates can cleanly build additional application routes (`/login`, `/dashboard`, `/leads`, `/campaigns`, etc.) without conflicts.
+> **Scope note:** This repository implements only the focused **Landing Page** (`/`, `src/app/page.tsx`) with all landing components isolated under `src/components/landing/`, leaving `/pricing`, `/platform`, `/about`, `/login`, and dashboard routes clean for teammates to build.
 
 ## Quick Start
 
@@ -12,14 +12,14 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser. Ensure the Node.js + Express backend (`backend-leadverttize-`) is running on `http://localhost:5000` (or update `NEXT_PUBLIC_API_URL` in `.env.local`).
+Open `http://localhost:3000` (with the Express backend running on `http://localhost:5000`).
 
-## Design & UX Highlights
+## Design & Architecture
 
-- **Architectural Luxury + Precision Tech Theme:** Warm Alabaster Ivory (`#FAF9F6`), Deep Obsidian (`#0B1215`), Signature Emerald (`#047857` / `#34D399`), Champagne Gold accents (`#C89B3C`), `Plus Jakarta Sans` + `Instrument Serif` + `Inter`.
-- **Floating Glass Pill Navigation:** Active section tracking with clean mobile drawer.
-- **Centered Editorial Hero + Dark Command Deck:** Full-width interactive 3-column RevOps workspace preview switching across Dormant Recovery, AI Qualification, and Booked Handover (clearly labelled illustrative).
-- **Asymmetric Problem Bento + Workload Check:** Interactive Before/After funnel toggle paired with a live Dormant Database operational workload slider.
-- **Vertical Sticky 5-Engine Explorer:** Accordion rail on the left paired with a sticky dark stage preview on the right.
-- **Dark Pipeline Walkthrough & Editorial Founder Spread:** Interactive 8-step animated journey, magazine-style founder story with integrated Dubai → UK → Pakistan rollout strip, and a high-contrast pricing matrix.
-- **User-Friendly Demo Booking:** Executive split panel with one-tap pill selectors for Business Type & Market, auto-detected timezone, date/slot picker, consent logging, and live Express backend integration.
+- **Logo-Matched Brand Identity:** Deep Royal Navy (`#143A78`), Vibrant Blue (`#2F76F6`), Ocean Cyan (`#2B95C6`), Emerald Teal (`#139E9B`), Midnight Navy (`#0B192C`), and clean Ice Mist (`#F6F9FD`) surfaces.
+- **Focused, Uncluttered 5-Section Flow:**
+  1. **Hero (`HeroSection.tsx`)** — Clean positioning + interactive 3-node Lead-to-Appointment preview mirroring the Leadvertize logo.
+  2. **Why Leadvertize (`ValueSection.tsx`)** — 3 clear value pillars + compact Today vs. Leadvertize comparison switcher.
+  3. **How It Works (`PlatformSection.tsx`)** — Deep Midnight Navy 4-stage interactive workflow stepper (`Connect & Segment → Reactivate & Nurture → AI Qualify & Handoff → Book & Measure`).
+  4. **Operator Trust (`TrustSection.tsx`)** — Compact founder story card with verified experience highlights.
+  5. **2-Step Book a Demo (`BookDemoSection.tsx`)** — Progressive 2-step booking form with pill selectors, timezone detection, and live Express backend integration (`POST /api/v1/demo-requests` & `POST /api/v1/pilot-updates`).
