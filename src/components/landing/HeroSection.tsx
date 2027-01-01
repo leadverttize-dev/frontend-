@@ -163,12 +163,14 @@ export function HeroSection({
               <span className="truncate">{pilotCohortLabel}</span>
             </div>
 
-            <h1 className="font-heading mt-6 text-balance text-[38px] font-bold leading-[1.06] tracking-[-1.5px] text-petrol md:text-[56px] md:tracking-[-2.2px] lg:text-[64px]">
-              Stop losing cold leads.{" "}
-              <em className="hero-highlight not-italic">
-                Start booking revenue
-              </em>
-              .
+            <h1 className="font-heading mt-6 text-balance text-[38px] font-bold leading-[1.18] tracking-[-1.5px] text-petrol md:text-[56px] md:tracking-[-2.2px] lg:text-[64px]">
+              <span className="block pb-1.5 sm:pb-2">Stop losing cold leads.</span>
+              <span className="inline-block">
+                <em className="hero-highlight not-italic">
+                  Start booking revenue
+                </em>
+                .
+              </span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.7] text-petrol-muted sm:text-[1.12rem]">
