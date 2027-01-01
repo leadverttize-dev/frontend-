@@ -7,6 +7,7 @@ import {
   type LandingConfig,
 } from "@/lib/api";
 import { BookDemoSection } from "./BookDemoSection";
+import { ChatWidget } from "./ChatWidget";
 import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
@@ -48,6 +49,7 @@ export function LandingPageClient() {
         <BookDemoSection config={config} />
       </main>
       <Footer />
+      <ChatWidget onBookDemo={scrollToDemo} />
     </div>
   );
 }

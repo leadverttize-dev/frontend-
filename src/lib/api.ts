@@ -179,3 +179,39 @@ export async function subscribePilotUpdates(payload: {
     };
   }
 }
+
+export interface ChatReplySuccess {
+  ok: true;
+  data: {
+    reply: string;
+    suggestDemo: boolean;
+    quickReplies: string[];
+    timestamp: string;
+  };
+}
+
+export async function sendChatMessage(
+  message: string
+): Promise<ChatReplySuccess | ApiErrorResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/v1/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ message }),
+    });
+    const json = (await response.json()) as ChatReplySuccess | ApiErrorResponse;
+    return json;
+  } catch {
+    return {
+      ok: false,
+      error: {
+        code: "NETWORK_ERROR",
+        message:
+          "I couldn’t reach the server right now. You can book a demo below or email muradbutt256@gmail.com directly.",
+      },
+    };
+  }
+}
