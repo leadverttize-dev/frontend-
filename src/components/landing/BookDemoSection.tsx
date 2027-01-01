@@ -225,7 +225,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
   return (
     <section id="book-demo" className="bg-surface px-5 py-20 sm:px-7 md:py-28">
       <div className="mx-auto max-w-[1120px]">
-        <div className="shadow-window grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-white dark:bg-card lg:grid-cols-12">
+        <div className="shadow-window grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-card lg:grid-cols-12">
           {/* Left Concierge Column (5 cols) — Sleek Deep Petrol */}
           <div className="bg-dark-grid-60 flex flex-col justify-between gap-8 bg-petrol-fixed p-7 text-white sm:p-10 lg:col-span-5">
             <div>
@@ -328,7 +328,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                   {confirmation.message}
                 </p>
 
-                <div className="mt-6 w-full max-w-md rounded-xl border border-line bg-surface p-4 text-left text-xs sm:text-sm">
+                <div className="mt-6 w-full max-w-md rounded-xl border border-line bg-inner p-4 text-left text-xs sm:text-sm">
                   <div className="flex justify-between py-1">
                     <span className="text-petrol-muted">Company</span>
                     <strong className="text-petrol">
@@ -437,7 +437,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           value={form.fullName}
                           onChange={(e) => updateField("fullName", e.target.value)}
                           placeholder="Omar Al-Mansoori"
-                          className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10 dark:bg-surface"
+                          className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10"
                         />
                         {fieldErrors.fullName?.[0] && (
                           <p className="mt-1 text-xs font-medium text-coral-deep">
@@ -461,7 +461,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           value={form.email}
                           onChange={(e) => updateField("email", e.target.value)}
                           placeholder="omar@agency.ae"
-                          className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10 dark:bg-surface"
+                          className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10"
                         />
                         {fieldErrors.email?.[0] && (
                           <p className="mt-1 text-xs font-medium text-coral-deep">
@@ -487,7 +487,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           value={form.phone}
                           onChange={(e) => updateField("phone", e.target.value)}
                           placeholder="+971 50 123 4567"
-                          className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10 dark:bg-surface"
+                          className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10"
                         />
                         {fieldErrors.phone?.[0] && (
                           <p className="mt-1 text-xs font-medium text-coral-deep">
@@ -513,7 +513,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                             updateField("companyName", e.target.value)
                           }
                           placeholder="Marina Prime Properties"
-                          className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10 dark:bg-surface"
+                          className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/10"
                         />
                         {fieldErrors.companyName?.[0] && (
                           <p className="mt-1 text-xs font-medium text-coral-deep">
@@ -540,7 +540,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
                                   ? "border-petrol-fixed bg-petrol-fixed text-white dark:border-lime dark:bg-lime dark:text-petrol-fixed"
-                                  : "border-line bg-surface text-petrol hover:border-petrol/30 hover:bg-white dark:hover:bg-petrol-panel"
+                                  : "border-line bg-inner text-petrol hover:border-petrol/30"
                               }`}
                             >
                               {option.label}
@@ -579,7 +579,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
                                   ? "border-petrol-fixed bg-petrol-fixed text-white dark:border-lime dark:bg-lime dark:text-petrol-fixed"
-                                  : "border-line bg-surface text-petrol hover:border-petrol/30 hover:bg-white dark:hover:bg-petrol-panel"
+                                  : "border-line bg-inner text-petrol hover:border-petrol/30"
                               }`}
                             >
                               {option.label}
@@ -605,7 +605,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           onChange={(e) =>
                             updateField("preferredDate", e.target.value)
                           }
-                          className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3 text-sm text-petrol focus:border-petrol focus:outline-none dark:bg-surface"
+                          className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3 text-sm text-petrol focus:border-petrol focus:outline-none"
                         />
                       </div>
 
@@ -621,7 +621,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           id="demo-timezone"
                           value={form.timezone}
                           onChange={(e) => updateField("timezone", e.target.value)}
-                          className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3 text-sm text-petrol focus:border-petrol focus:outline-none dark:bg-surface"
+                          className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3 text-sm text-petrol focus:border-petrol focus:outline-none"
                         >
                           {timezoneOptions.map((tz) => (
                             <option key={tz} value={tz}>
@@ -647,7 +647,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               className={`cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                                 active
                                   ? "border-petrol bg-lime-soft text-petrol dark:border-lime dark:text-lime"
-                                  : "border-line bg-surface text-petrol hover:border-petrol/30 hover:bg-white dark:hover:bg-petrol-panel"
+                                  : "border-line bg-inner text-petrol hover:border-petrol/30"
                               }`}
                             >
                               {slot}
@@ -671,7 +671,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                         value={form.notes}
                         onChange={(e) => updateField("notes", e.target.value)}
                         placeholder="e.g. HubSpot / Excel, ~3,000 past leads"
-                        className="min-h-[44px] w-full rounded-lg border border-line bg-white px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none dark:bg-surface"
+                        className="min-h-[44px] w-full rounded-lg border border-line bg-inner px-3.5 text-sm text-petrol placeholder:text-petrol-subtle/60 focus:border-petrol focus:outline-none"
                       />
                     </div>
 
@@ -710,7 +710,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-petrol hover:bg-surface dark:bg-surface dark:hover:bg-petrol-panel"
+                        className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line bg-inner px-4 text-sm font-semibold text-petrol hover:bg-aqua-wash"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         Back

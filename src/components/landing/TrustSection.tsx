@@ -6,9 +6,9 @@ export function TrustSection() {
   return (
     <section
       id="story"
-      className="border-b border-line bg-white px-5 py-20 sm:px-7 dark:bg-card md:py-28"
+      className="border-b border-line bg-surface px-5 py-20 sm:px-7 md:py-28"
     >
-      <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-10 rounded-2xl border border-line bg-card p-6 sm:p-10 lg:grid-cols-12 lg:gap-14">
         {/* Clean Framed Portrait (4 cols) */}
         <div className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:max-w-none">
           <div className="shadow-card-clean relative aspect-[4/4.6] overflow-hidden rounded-2xl border border-line bg-surface">

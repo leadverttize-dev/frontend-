@@ -155,7 +155,7 @@ export function HeroSection({
       >
         <div className="mx-auto max-w-[1040px]">
           <div className="mx-auto max-w-[780px] text-center">
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-petrol-muted shadow-2xs dark:bg-card/90">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-semibold text-petrol-muted shadow-2xs">
               <span
                 className="h-2 w-2 shrink-0 rounded-full bg-coral"
                 aria-hidden="true"
@@ -192,7 +192,7 @@ export function HeroSection({
 
               <a
                 href="#product"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 text-sm font-semibold text-petrol shadow-2xs transition-all hover:-translate-y-0.5 hover:border-petrol/25 dark:bg-card"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-line bg-card px-6 py-3 text-sm font-semibold text-petrol shadow-2xs transition-all hover:-translate-y-0.5 hover:border-petrol/25"
               >
                 See the Workspace
               </a>
@@ -204,10 +204,10 @@ export function HeroSection({
             <div
               role="region"
               aria-label="Illustrative Leadvertize Revenue Operations Workspace"
-              className="shadow-window overflow-hidden rounded-2xl border border-line bg-white dark:bg-card"
+              className="shadow-window overflow-hidden rounded-2xl border border-line bg-card"
             >
               {/* Minimal Application Window Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-aqua-wash px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2.5">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="h-2.5 w-2.5 rounded-full bg-line" />
@@ -223,7 +223,7 @@ export function HeroSection({
                 <div
                   role="tablist"
                   aria-label="Workspace views"
-                  className="inline-flex rounded-lg border border-line bg-white p-0.5 text-xs font-semibold dark:bg-card"
+                  className="inline-flex rounded-lg border border-line bg-inner p-0.5 text-xs font-semibold"
                 >
                   {WORKSPACE_TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -261,16 +261,16 @@ export function HeroSection({
                     <h2 className="font-heading text-base font-bold text-petrol sm:text-lg">
                       {current.heading}
                     </h2>
-                    <span className="rounded-md bg-aqua-wash px-2.5 py-1 text-[0.7rem] font-semibold text-petrol-muted">
+                    <span className="rounded-md bg-inner px-2.5 py-1 text-[0.7rem] font-semibold text-petrol-muted ring-1 ring-line">
                       {current.badge}
                     </span>
                   </div>
 
-                  <div className="divide-y divide-line rounded-xl border border-line">
+                  <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-inner">
                     {current.rows.map((row) => (
                       <div
                         key={row.name}
-                        className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-surface/80"
+                        className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-card/55"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -303,7 +303,7 @@ export function HeroSection({
                 </div>
 
                 {/* Right Context Inspector (5 cols) */}
-                <div className="flex flex-col justify-between bg-surface/60 p-5 sm:p-6 lg:col-span-5">
+                <div className="flex flex-col justify-between bg-card p-5 sm:p-6 lg:col-span-5">
                   <div>
                     <span className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-coral-deep">
                       Active Guardrail View
@@ -311,7 +311,7 @@ export function HeroSection({
                     <h3 className="font-heading mt-1.5 text-base font-bold text-petrol">
                       {current.sideTitle}
                     </h3>
-                    <p className="mt-3 rounded-xl border border-line bg-white p-4 text-sm leading-relaxed text-petrol/90 dark:bg-card">
+                    <p className="mt-3 rounded-xl border border-line bg-inner p-4 text-sm leading-relaxed text-petrol/90">
                       {current.sideBody}
                     </p>
                   </div>
@@ -334,8 +334,8 @@ export function HeroSection({
         </div>
       </section>
 
-      {/* Clean TezAds-style Trust Strip (border-y bg-white) */}
-      <div className="border-y border-line bg-white py-9 dark:bg-card">
+      {/* Clean TezAds-style Trust Strip */}
+      <div className="border-y border-line bg-surface py-9">
         <div className="mx-auto grid max-w-[1040px] grid-cols-2 gap-6 px-5 text-center sm:px-7 md:grid-cols-4">
           <div>
             <strong className="font-heading block text-2xl font-bold text-petrol sm:text-[1.7rem]">

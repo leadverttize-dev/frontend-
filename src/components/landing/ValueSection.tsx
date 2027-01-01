@@ -77,7 +77,7 @@ export function ValueSection() {
           <div
             role="tablist"
             aria-label="Compare manual operations with Leadvertize"
-            className="inline-flex rounded-xl border border-line bg-white p-1 text-xs font-semibold shadow-2xs dark:bg-card"
+            className="inline-flex rounded-xl border border-line bg-card p-1 text-xs font-semibold shadow-2xs"
           >
             <button
               type="button"
@@ -115,10 +115,10 @@ export function ValueSection() {
             return (
               <article
                 key={item.title}
-                className="shadow-card-clean flex flex-col rounded-2xl border border-line bg-white p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol/20 dark:bg-card"
+                className="shadow-card-clean flex flex-col rounded-2xl border border-line bg-card p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol/20"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-petrol">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-inner text-petrol">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span

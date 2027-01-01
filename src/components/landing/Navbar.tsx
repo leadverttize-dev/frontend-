@@ -31,7 +31,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-line bg-white/90 py-3 shadow-[0_6px_24px_-16px_rgba(11,32,39,0.14)] backdrop-blur-md dark:bg-card/90"
+          ? "border-b border-line bg-surface/92 py-3 shadow-[0_6px_24px_-16px_rgba(11,32,39,0.14)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent py-4 lg:py-5"
       }`}
     >
@@ -82,7 +82,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-petrol dark:bg-card"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-line bg-card text-petrol md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -93,7 +93,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="mx-5 mt-3 rounded-2xl border border-line bg-white p-4 shadow-window dark:bg-card md:hidden"
+          className="mx-5 mt-3 rounded-2xl border border-line bg-card p-4 shadow-window md:hidden"
         >
           <div className="flex flex-col gap-1">
             {LINKS.map((link) => (

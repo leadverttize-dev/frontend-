@@ -7,12 +7,16 @@
   --ink-soft: #122C35;
   --ink-muted: #536870;
   --ink-subtle: #788E96;
-  --surface-base: #F9FCFC;
-  --surface-card: #FFFFFF;
-  --surface-panel: #11262E;
-  --aqua-wash: #EEF7F8;
+
+  /* Light Mode: Pure White Page + Soft Ice-Aqua Boxes */
+  --surface-base: #FFFFFF;
+  --surface-card: #EEF7F8;
+  --surface-inner: #FFFFFF;
+  --surface-panel: #E3F1F3;
+  --aqua-wash: #E3F1F3;
   --aqua-tint: #D9EEF0;
-  --line-color: #E1ECEE;
+  --line-color: #D7E8EA;
+
   --lime-soft-bg: #EBFBC2;
   --coral-text: #B53C22;
   --hero-em-bg: rgba(200, 245, 96, 0.55);
@@ -20,23 +24,27 @@
 
 .dark {
   color-scheme: dark;
-  --ink-primary: #F1F7F8;
-  --ink-soft: #DCE9EC;
-  --ink-muted: #98B0B8;
-  --ink-subtle: #6E8891;
-  --surface-base: #071419;
-  --surface-card: #0D1F26;
-  --surface-panel: #132A33;
-  --aqua-wash: #11262F;
-  --aqua-tint: #16323D;
-  --line-color: #1C3741;
+  --ink-primary: #F4F8F9;
+  --ink-soft: #DDE8EB;
+  --ink-muted: #9AAEB5;
+  --ink-subtle: #6F858C;
+
+  /* Dark Mode: Pure Black Page + Elevated Charcoal-Petrol Boxes */
+  --surface-base: #000000;
+  --surface-card: #0F171A;
+  --surface-inner: #070C0E;
+  --surface-panel: #162226;
+  --aqua-wash: #162226;
+  --aqua-tint: #1B2A2F;
+  --line-color: #1F2F35;
+
   --lime-soft-bg: rgba(200, 245, 96, 0.16);
   --coral-text: #FF876B;
   --hero-em-bg: rgba(200, 245, 96, 0.22);
 }
 
 @theme inline {
-  /* Theme-aware tokens (automatically adapt cleanly in .dark) */
+  /* Theme-aware tokens */
   --color-petrol: var(--ink-primary);
   --color-petrol-soft: var(--ink-soft);
   --color-petrol-muted: var(--ink-muted);
@@ -49,6 +57,7 @@
 
   --color-surface: var(--surface-base);
   --color-card: var(--surface-card);
+  --color-inner: var(--surface-inner);
   --color-aqua-wash: var(--aqua-wash);
   --color-aqua-tint: var(--aqua-tint);
   --color-line: var(--line-color);
@@ -81,22 +90,21 @@ h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
 }
 
-/* TezAds-inspired hero top atmospheric wash */
+/* Clean Pure White (light) / Pure Black (dark) hero & bands */
 .bg-hero-aura {
-  background: radial-gradient(135% 95% at 50% 0%, #DFEFF1 0%, #F9FCFC 58%);
+  background-color: #FFFFFF;
 }
 
 .dark .bg-hero-aura {
-  background: radial-gradient(130% 95% at 50% 0%, #11303A 0%, #071419 58%);
+  background-color: #000000;
 }
 
-/* Subtle section gradient band */
 .bg-aqua-band {
-  background: linear-gradient(180deg, #FAFDFD 0%, #EEF7F8 55%, #E7F3F5 100%);
+  background-color: #FFFFFF;
 }
 
 .dark .bg-aqua-band {
-  background: linear-gradient(180deg, #071419 0%, #0A1B22 55%, #0D222B 100%);
+  background-color: #000000;
 }
 
 /* Translucent lime highlight on hero headline */
@@ -118,25 +126,25 @@ h1, h2, h3, h4, .font-heading {
 .shadow-window {
   box-shadow:
     0 1px 2px rgba(11, 32, 39, 0.04),
-    0 24px 64px -24px rgba(11, 32, 39, 0.14);
+    0 24px 64px -24px rgba(11, 32, 39, 0.12);
 }
 
 .dark .shadow-window {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 28px 70px -24px rgba(0, 0, 0, 0.6);
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 24px 64px -24px rgba(0, 0, 0, 0.75);
 }
 
 .shadow-card-clean {
   box-shadow:
     0 1px 2px rgba(11, 32, 39, 0.03),
-    0 10px 28px -18px rgba(11, 32, 39, 0.1);
+    0 10px 28px -18px rgba(11, 32, 39, 0.08);
 }
 
 .dark .shadow-card-clean {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 34px -18px rgba(0, 0, 0, 0.5);
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 12px 30px -18px rgba(0, 0, 0, 0.65);
 }
 
 @media (prefers-reduced-motion: reduce) {
