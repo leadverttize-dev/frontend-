@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy: #173C70;
-  --color-navy-dark: #0F2952;
-  --color-electric: #3478F6;
-  --color-electric-dark: #2563EB;
-  --color-teal: #16A6A1;
-  --color-teal-dark: #0D8A85;
-  --color-ink: #172B45;
-  --color-muted: #5A6E86;
-  --color-surface: #F4F8FD;
-  --color-surface-alt: #EDF4FC;
-  --color-line: #DCE8F5;
+  /* Architectural Luxury + Precision Emerald Palette */
+  --color-obsidian: #0B1215;
+  --color-obsidian-soft: #131E24;
+  --color-obsidian-card: #162329;
+  --color-ivory: #FAF9F6;
+  --color-ivory-deep: #F2EFE9;
+  --color-stone-line: #E6E2D9;
+  --color-ink: #11181C;
+  --color-muted: #5C6770;
+  --color-emerald-brand: #059669;
+  --color-emerald-deep: #047857;
+  --color-emerald-glow: #34D399;
+  --color-gold: #C89B3C;
+  --color-gold-soft: #FBF5E6;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
 }
 
 html {
@@ -23,8 +27,8 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #172B45;
+  background-color: #FAF9F6;
+  color: #11181C;
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -32,79 +36,57 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
 }
 
-/* Subtle architectural grid background */
-.bg-arch-grid {
+/* Subtle architectural dot grid for light surfaces */
+.bg-dot-subtle {
+  background-image: radial-gradient(rgba(11, 18, 21, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural grid for dark obsidian surfaces */
+.bg-dark-grid {
   background-image:
-    linear-gradient(rgba(23, 60, 112, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 60, 112, 0.045) 1px, transparent 1px);
-  background-size: 52px 52px;
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Brand gradient text */
-.text-brand-gradient {
-  background: linear-gradient(95deg, #3478F6 8%, #16A6A1 92%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Refined elevation shadows */
+.shadow-elevated {
+  box-shadow: 0 24px 60px -24px rgba(11, 18, 21, 0.16), 0 4px 16px -6px rgba(11, 18, 21, 0.06);
 }
 
-/* Brand primary button gradient */
-.bg-brand-gradient {
-  background: linear-gradient(135deg, #3478F6 0%, #173C70 100%);
+.shadow-card-soft {
+  box-shadow: 0 12px 32px -18px rgba(11, 18, 21, 0.12);
 }
 
-/* Soft elevated card shadow matching brand navy tint */
-.shadow-brand {
-  box-shadow: 0 22px 50px -20px rgba(23, 60, 112, 0.22);
+.shadow-dark-deck {
+  box-shadow: 0 36px 90px -24px rgba(11, 18, 21, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-.shadow-brand-sm {
-  box-shadow: 0 12px 30px -14px rgba(23, 60, 112, 0.16);
-}
-
-@keyframes pulse-dot {
+@keyframes pulse-emerald {
   0% {
-    box-shadow: 0 0 0 0 rgba(22, 166, 161, 0.5);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 9px rgba(22, 166, 161, 0);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(22, 166, 161, 0);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }
 
-.animate-pulse-dot {
-  animation: pulse-dot 2.2s infinite;
-}
-
-@keyframes float-gentle {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float-gentle {
-  animation: float-gentle 5.5s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-gentle 5.5s ease-in-out 2.6s infinite;
+.animate-pulse-emerald {
+  animation: pulse-emerald 2.3s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-pulse-dot,
-  .animate-float-gentle,
-  .animate-float-delayed {
+  .animate-pulse-emerald {
     animation: none !important;
   }
 }

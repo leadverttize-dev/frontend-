@@ -2,7 +2,7 @@
 
 Next.js (App Router) + React + Tailwind CSS frontend for **Leadvertize — AI-Powered Revenue Operations for Real Estate**.
 
-> **Scope note:** This repository currently implements the public **Landing Page** (`src/app/page.tsx`) with all reusable landing components isolated under `src/components/landing/`, so teammates can cleanly add additional application routes (`/login`, `/dashboard`, `/leads`, `/campaigns`, etc.) without conflicts.
+> **Scope note:** This repository implements only the public **Landing Page** (`src/app/page.tsx`) with all landing components isolated under `src/components/landing/`, so teammates can cleanly build additional application routes (`/login`, `/dashboard`, `/leads`, `/campaigns`, etc.) without conflicts.
 
 ## Quick Start
 
@@ -14,19 +14,12 @@ npm run dev
 
 Open `http://localhost:3000` in your browser. Ensure the Node.js + Express backend (`backend-leadverttize-`) is running on `http://localhost:5000` (or update `NEXT_PUBLIC_API_URL` in `.env.local`).
 
-## Scripts
+## Design & UX Highlights
 
-- `npm run dev` — Start Next.js dev server (Turbopack)
-- `npm run typecheck` — Run TypeScript type check
-- `npm run build` — Create production build
-- `npm start` — Run production server
-
-## Key Features Implemented
-
-- **Brand Design System:** Deep Navy (`#173C70`), Electric Blue (`#3478F6`), Teal (`#16A6A1`), `Manrope` + `Inter` typography, geometric L logo lockup.
-- **Interactive Illustrative RevOps Dashboard:** Filterable pipeline activity rows and interactive weekly reactivation chart (clearly labelled illustrative).
-- **Before / After Problem Comparison:** Interactive toggle comparing manual lead leakage vs. Leadvertize recovery.
-- **Five Connected AI Engines:** Accessible tabbed showcase with engine-specific illustrative previews.
-- **Animated 8-Step Workflow:** Interactive pipeline spotlight with replay control and reduced-motion support.
-- **Founder & Validation Pricing:** Authentic founder portrait, PRD-compliant footnotes, and pricing cards that pre-select the chosen tier in the Demo Booking form.
-- **Live Backend Integration:** Timezone-aware Book a Demo form (`POST /api/v1/demo-requests`), Pilot Updates signup (`POST /api/v1/pilot-updates`), and dynamic config (`GET /api/v1/landing/config`).
+- **Architectural Luxury + Precision Tech Theme:** Warm Alabaster Ivory (`#FAF9F6`), Deep Obsidian (`#0B1215`), Signature Emerald (`#047857` / `#34D399`), Champagne Gold accents (`#C89B3C`), `Plus Jakarta Sans` + `Instrument Serif` + `Inter`.
+- **Floating Glass Pill Navigation:** Active section tracking with clean mobile drawer.
+- **Centered Editorial Hero + Dark Command Deck:** Full-width interactive 3-column RevOps workspace preview switching across Dormant Recovery, AI Qualification, and Booked Handover (clearly labelled illustrative).
+- **Asymmetric Problem Bento + Workload Check:** Interactive Before/After funnel toggle paired with a live Dormant Database operational workload slider.
+- **Vertical Sticky 5-Engine Explorer:** Accordion rail on the left paired with a sticky dark stage preview on the right.
+- **Dark Pipeline Walkthrough & Editorial Founder Spread:** Interactive 8-step animated journey, magazine-style founder story with integrated Dubai → UK → Pakistan rollout strip, and a high-contrast pricing matrix.
+- **User-Friendly Demo Booking:** Executive split panel with one-tap pill selectors for Business Type & Market, auto-detected timezone, date/slot picker, consent logging, and live Express backend integration.

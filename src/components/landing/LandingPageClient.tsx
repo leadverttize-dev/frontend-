@@ -12,7 +12,6 @@ import { EnginesSection } from "./EnginesSection";
 import { Footer } from "./Footer";
 import { FounderSection } from "./FounderSection";
 import { HeroSection } from "./HeroSection";
-import { MarketsStrip } from "./MarketsStrip";
 import { Navbar } from "./Navbar";
 import { PricingSection } from "./PricingSection";
 import { ProblemSection } from "./ProblemSection";
@@ -49,14 +48,13 @@ export function LandingPageClient() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-ivory">
       <Navbar onBookDemo={scrollToDemo} />
       <main id="main-content" className="flex-1">
         <HeroSection
           onBookDemo={scrollToDemo}
           pilotCohortLabel={config.pilot.cohortLabel}
         />
-        <MarketsStrip />
         <ProblemSection />
         <EnginesSection />
         <WorkflowSection />

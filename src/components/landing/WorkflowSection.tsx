@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Play } from "lucide-react";
 import { WORKFLOW_STEPS } from "@/data/landing";
 import { SectionHeading } from "./SectionHeading";
 
@@ -36,7 +36,7 @@ export function WorkflowSection() {
       const id = window.setTimeout(() => {
         setCompletedCount(idx + 1);
         setSelectedStep(step.step);
-      }, 280 + idx * 420);
+      }, 240 + idx * 380);
       timersRef.current.push(id);
     });
   }, []);
@@ -53,7 +53,7 @@ export function WorkflowSection() {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
@@ -70,30 +70,48 @@ export function WorkflowSection() {
   return (
     <section
       id="workflow"
-      className="bg-gradient-to-b from-surface to-white py-20 lg:py-24"
+      className="bg-dark-grid relative overflow-hidden bg-obsidian py-20 text-white lg:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="From dormant lead to booked appointment"
-          description="Eight connected stages, supported by one Revenue Operations dashboard. Click any step to inspect how it fits into the pipeline."
-          align="center"
-        />
+      {/* Subtle emerald aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[680px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1160px] px-5 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow="End-to-End Pipeline"
+            title="From dormant lead to"
+            accentWord="booked appointment."
+            description="Eight connected operational stages running inside one workspace. Click any step to inspect how it works."
+            tone="dark"
+          />
+
+          <button
+            type="button"
+            onClick={runSequence}
+            className="mb-10 inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-bold text-white transition-all hover:border-emerald-400/50 hover:bg-emerald-400/12 lg:mb-14"
+          >
+            <Play className="h-3.5 w-3.5 fill-emerald-300 text-emerald-300" aria-hidden="true" />
+            Replay Walkthrough
+          </button>
+        </div>
 
         <div ref={trackRef}>
-          {/* Animated Progress Bar */}
+          {/* Glowing Progress Track */}
           <div
-            className="mb-8 h-1.5 overflow-hidden rounded-full bg-[#E1ECF8]"
+            className="mb-7 h-1.5 overflow-hidden rounded-full bg-white/10"
             aria-hidden="true"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-electric to-teal transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-emerald-300 to-amber-300 transition-all duration-500 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
 
-          {/* 8-Step Grid */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 2-Row Connected Pipeline Grid */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {WORKFLOW_STEPS.map((item) => {
               const isRevealed = item.step <= completedCount;
               const isSelected = item.step === selectedStep;
@@ -107,32 +125,34 @@ export function WorkflowSection() {
                     setSelectedStep(item.step);
                   }}
                   aria-pressed={isSelected}
-                  className={`group flex cursor-pointer flex-col rounded-[20px] border-[1.5px] bg-white p-5 text-left transition-all duration-300 ${
+                  className={`group flex cursor-pointer flex-col rounded-2xl border p-5 text-left transition-all duration-300 ${
                     isSelected
-                      ? "border-electric shadow-brand-sm ring-2 ring-electric/15"
+                      ? "border-emerald-400/60 bg-emerald-400/12 ring-1 ring-emerald-400/30"
                       : isRevealed
-                        ? "border-[#BCD2EF] shadow-xs hover:-translate-y-0.5 hover:border-electric"
-                        : "translate-y-1 border-line opacity-50"
+                        ? "border-white/12 bg-obsidian-soft/90 hover:border-white/30"
+                        : "border-white/6 bg-white/[0.02] opacity-45"
                   }`}
                 >
-                  <div className="mb-3.5 flex items-center justify-between gap-2">
+                  <div className="mb-3 flex items-center justify-between gap-2">
                     <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl font-display text-sm font-extrabold transition-all duration-300 ${
-                        isRevealed
-                          ? "bg-gradient-to-br from-electric to-teal text-white shadow-[0_10px_20px_-8px_rgba(52,120,246,0.7)]"
-                          : "bg-surface text-navy"
+                      className={`flex h-8 w-8 items-center justify-center rounded-lg font-display text-xs font-extrabold transition-colors ${
+                        isSelected
+                          ? "bg-emerald-400 text-obsidian"
+                          : isRevealed
+                            ? "bg-white/12 text-emerald-300"
+                            : "bg-white/5 text-slate-400"
                       }`}
                     >
-                      {item.step}
+                      0{item.step}
                     </span>
-                    <span className="rounded-full bg-surface px-2.5 py-1 text-[0.68rem] font-bold text-muted">
+                    <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[0.66rem] font-semibold text-slate-300">
                       {item.engine}
                     </span>
                   </div>
-                  <h3 className="text-[1rem] font-extrabold text-ink">
+                  <h3 className="text-[0.98rem] font-extrabold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-[0.8rem]">
                     {item.shortDesc}
                   </p>
                 </button>
@@ -140,27 +160,22 @@ export function WorkflowSection() {
             })}
           </div>
 
-          {/* Selected Step Spotlight Bar + Replay Control */}
-          <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
+          {/* Spotlight Bar */}
+          <div className="mt-6 flex flex-col gap-2 rounded-2xl border border-emerald-400/25 bg-obsidian-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-teal">
-                Step 0{activeStepData.step} · {activeStepData.engine}
+              <span className="text-[0.7rem] font-extrabold uppercase tracking-[0.14em] text-emerald-300">
+                Active Step 0{activeStepData.step} · {activeStepData.engine}
               </span>
-              <p className="mt-1 text-sm font-medium text-ink sm:text-[0.95rem]">
-                <strong className="font-bold text-navy">
+              <p className="mt-1 text-sm text-slate-200 sm:text-[0.95rem]">
+                <strong className="font-bold text-white">
                   {activeStepData.title}:
                 </strong>{" "}
                 {activeStepData.detail}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={runSequence}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-line bg-surface px-4 py-2 text-sm font-bold text-navy transition-all hover:border-electric hover:bg-white"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Replay journey
-            </button>
+            <span className="shrink-0 text-xs font-bold text-amber-300">
+              {completedCount}/{WORKFLOW_STEPS.length} stages active
+            </span>
           </div>
         </div>
       </div>

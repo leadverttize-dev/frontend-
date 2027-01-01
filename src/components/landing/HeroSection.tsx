@@ -5,6 +5,9 @@ import {
   ArrowRight,
   CalendarCheck2,
   CheckCircle2,
+  Database,
+  MessageSquareText,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
@@ -15,402 +18,464 @@ interface HeroSectionProps {
   pilotCohortLabel: string;
 }
 
-type StageFilter = "all" | "reactivated" | "qualifying" | "booked";
+type DeckScenarioId = "reactivation" | "qualification" | "booking";
 
-const CHART_WEEKS = [
-  { week: "W1", pct: 26, label: "Import & eligibility audit" },
-  { week: "W2", pct: 34, label: "Initial dormant batch" },
-  { week: "W3", pct: 32, label: "Follow-up tuning" },
-  { week: "W4", pct: 49, label: "Segmented wave 2" },
-  { week: "W5", pct: 59, label: "AI reply qualification" },
-  { week: "W6", pct: 73, label: "Consultations booked", accent: true },
-  { week: "W7", pct: 87, label: "Consistent nurturing", accent: true },
-  { week: "W8", pct: 100, label: "Compounding pipeline", accent: true },
+interface DeckScenario {
+  id: DeckScenarioId;
+  label: string;
+  shortDesc: string;
+  icon: typeof Database;
+  statusTag: string;
+  metrics: { label: string; value: string; note: string }[];
+  bars: { label: string; pct: number; highlight?: boolean }[];
+  feed: {
+    initials: string;
+    title: string;
+    subtitle: string;
+    badge: string;
+    badgeTone: "emerald" | "gold" | "slate";
+  }[];
+  guardrail: string;
+}
+
+const DECK_SCENARIOS: DeckScenario[] = [
+  {
+    id: "reactivation",
+    label: "1. Dormant Recovery",
+    shortDesc: "Wake up cold CRM leads",
+    icon: Database,
+    statusTag: "Batch Approved · Consent Checked",
+    metrics: [
+      { label: "Dormant Pool", value: "Imported", note: "CRM + CSV normalized" },
+      { label: "Eligibility Gate", value: "Verified", note: "Opt-outs suppressed" },
+      { label: "Follow-Up Wave", value: "Active", note: "Personalised drafts" },
+    ],
+    bars: [
+      { label: "W1", pct: 24 },
+      { label: "W2", pct: 36 },
+      { label: "W3", pct: 44 },
+      { label: "W4", pct: 58 },
+      { label: "W5", pct: 72, highlight: true },
+      { label: "W6", pct: 86, highlight: true },
+      { label: "W7", pct: 100, highlight: true },
+    ],
+    feed: [
+      {
+        initials: "DM",
+        title: "Dubai Marina · 2BR Investor Segment",
+        subtitle: "90+ day inactive enquiries segmented by budget & tower",
+        badge: "Reactivated",
+        badgeTone: "emerald",
+      },
+      {
+        initials: "OP",
+        title: "Off-Plan Waterfront Follow-Up",
+        subtitle: "Personalised message approved by Sales Manager",
+        badge: "Approved",
+        badgeTone: "gold",
+      },
+      {
+        initials: "RR",
+        title: "Warm Reply Surfaced",
+        subtitle: "Automation paused instantly · routed to qualification",
+        badge: "Replied",
+        badgeTone: "emerald",
+      },
+    ],
+    guardrail: "Human approval required before any outbound reactivation batch sends.",
+  },
+  {
+    id: "qualification",
+    label: "2. AI Qualification",
+    shortDesc: "Answer & qualify buyers",
+    icon: MessageSquareText,
+    statusTag: "Approved Knowledge Only · Takeover Ready",
+    metrics: [
+      { label: "Response Window", value: "Prompt", note: "24/7 approved replies" },
+      { label: "Intent Capture", value: "Structured", note: "Budget · area · timeline" },
+      { label: "Advisor Control", value: "1-Click", note: "Instant human takeover" },
+    ],
+    bars: [
+      { label: "W1", pct: 32 },
+      { label: "W2", pct: 45 },
+      { label: "W3", pct: 54 },
+      { label: "W4", pct: 68, highlight: true },
+      { label: "W5", pct: 79, highlight: true },
+      { label: "W6", pct: 91, highlight: true },
+      { label: "W7", pct: 98, highlight: true },
+    ],
+    feed: [
+      {
+        initials: "AI",
+        title: "Inbound Buyer Question Answered",
+        subtitle: "Replied from verified agency FAQ — zero invented pricing",
+        badge: "Verified",
+        badgeTone: "emerald",
+      },
+      {
+        initials: "QF",
+        title: "Buyer Profile Enriched",
+        subtitle: "Captured: 2BR Downtown · Q2 Purchase · Investment",
+        badge: "Qualified",
+        badgeTone: "gold",
+      },
+      {
+        initials: "HO",
+        title: "Unknown Query Escalated",
+        subtitle: "Flagged cleanly to Senior Advisor for custom response",
+        badge: "Human Review",
+        badgeTone: "slate",
+      },
+    ],
+    guardrail: "AI never invents listings, returns, prices, or legal advice.",
+  },
+  {
+    id: "booking",
+    label: "3. Booked Handover",
+    shortDesc: "Calendar & RevOps sync",
+    icon: CalendarCheck2,
+    statusTag: "Calendar Synced · Reminders Active",
+    metrics: [
+      { label: "Appointments", value: "Booked", note: "Timezone-aware slots" },
+      { label: "Reminders", value: "Automated", note: "Reduces no-shows" },
+      { label: "Attribution", value: "End-to-End", note: "Campaign → meeting" },
+    ],
+    bars: [
+      { label: "W1", pct: 20 },
+      { label: "W2", pct: 33 },
+      { label: "W3", pct: 48 },
+      { label: "W4", pct: 62 },
+      { label: "W5", pct: 78, highlight: true },
+      { label: "W6", pct: 90, highlight: true },
+      { label: "W7", pct: 100, highlight: true },
+    ],
+    feed: [
+      {
+        initials: "BK",
+        title: "Advisor Consultation Confirmed",
+        subtitle: "Calendar invite sent · full conversation summary attached",
+        badge: "Booked",
+        badgeTone: "emerald",
+      },
+      {
+        initials: "RM",
+        title: "Pre-Meeting Reminder Delivered",
+        subtitle: "Buyer confirmed attendance 2 hours before viewing call",
+        badge: "Confirmed",
+        badgeTone: "gold",
+      },
+      {
+        initials: "RO",
+        title: "Pipeline Stage Reconciled",
+        subtitle: "Logged against original dormant reactivation cohort",
+        badge: "Tracked",
+        badgeTone: "slate",
+      },
+    ],
+    guardrail: "Clear reporting windows — appointments tracked separately from closed sales.",
+  },
 ];
 
-const PIPELINE_ROWS: {
-  id: string;
-  stage: Exclude<StageFilter, "all">;
-  avatar: string;
-  avatarClass: string;
-  title: string;
-  subtitle: string;
-  chipLabel: string;
-  chipClass: string;
-}[] = [
-  {
-    id: "row-1",
-    stage: "reactivated",
-    avatar: "L1",
-    avatarClass: "from-electric to-navy",
-    title: "Dormant investor lead",
-    subtitle: "Re-engaged after personalised campaign",
-    chipLabel: "Reactivated",
-    chipClass: "bg-teal/12 text-[#0C7C78]",
-  },
-  {
-    id: "row-2",
-    stage: "qualifying",
-    avatar: "AI",
-    avatarClass: "from-[#3CC6C0] to-teal",
-    title: "AI Sales Agent conversation",
-    subtitle: "Questions answered · buyer qualified",
-    chipLabel: "Qualifying",
-    chipClass: "bg-electric/12 text-navy",
-  },
-  {
-    id: "row-3",
-    stage: "booked",
-    avatar: "✓",
-    avatarClass: "from-[#7AA8F8] to-electric",
-    title: "Meeting with sales advisor",
-    subtitle: "Reminder sent · handover notes ready",
-    chipLabel: "Booked",
-    chipClass: "bg-amber-400/20 text-[#8A6408]",
-  },
-];
+const BADGE_TONE: Record<"emerald" | "gold" | "slate", string> = {
+  emerald: "bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30",
+  gold: "bg-amber-400/15 text-amber-200 ring-1 ring-amber-400/30",
+  slate: "bg-white/10 text-slate-200 ring-1 ring-white/15",
+};
 
 export function HeroSection({
   onBookDemo,
   pilotCohortLabel,
 }: HeroSectionProps) {
-  const [stageFilter, setStageFilter] = useState<StageFilter>("all");
-  const [activeBarIdx, setActiveBarIdx] = useState<number>(7);
-
-  const visibleRows =
-    stageFilter === "all"
-      ? PIPELINE_ROWS
-      : PIPELINE_ROWS.filter((row) => row.stage === stageFilter);
+  const [activeScenarioId, setActiveScenarioId] =
+    useState<DeckScenarioId>("reactivation");
+  const scenario =
+    DECK_SCENARIOS.find((s) => s.id === activeScenarioId) ?? DECK_SCENARIOS[0];
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[radial-gradient(760px_420px_at_88%_-6%,rgba(22,166,161,0.13),transparent_62%),radial-gradient(820px_520px_at_-10%_8%,rgba(52,120,246,0.13),transparent_60%),linear-gradient(180deg,#ffffff,#F4F8FD)] pb-20 pt-12 sm:pt-16 lg:pb-24 lg:pt-20"
+      className="relative overflow-hidden bg-ivory pb-20 pt-10 sm:pt-14 lg:pb-24 lg:pt-16"
     >
-      {/* Subtle architectural grid overlay */}
+      {/* Subtle architectural dot backdrop */}
       <div
         aria-hidden="true"
-        className="bg-arch-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_90%_70%_at_50%_0%,#000_30%,transparent_76%)]"
+        className="bg-dot-subtle pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_25%,transparent_80%)]"
       />
 
-      <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:gap-12">
-        {/* Left column — Value proposition */}
-        <div className="min-w-0">
-          <div className="shadow-brand-sm inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-navy sm:text-[0.82rem]">
+      {/* Warm subtle radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-emerald-500/8 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1160px] px-5 sm:px-6">
+        {/* Centered Editorial Hero Copy */}
+        <div className="mx-auto max-w-[820px] text-center">
+          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 rounded-full border border-stone-line bg-white px-4 py-1.5 text-xs font-semibold text-obsidian shadow-2xs sm:text-[0.8rem]">
             <span
-              className="animate-pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-teal"
+              className="animate-pulse-emerald h-2 w-2 shrink-0 rounded-full bg-emerald-brand"
               aria-hidden="true"
             />
-            <span>AI-Powered Revenue Operations for Real Estate</span>
+            <span>{pilotCohortLabel}</span>
           </div>
 
-          <h1 className="mt-6 text-[2.45rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[3.35rem] lg:text-[3.95rem]">
-            Turn Missed Opportunities Into{" "}
-            <span className="text-brand-gradient">Revenue.</span>
+          <h1 className="mt-6 text-[2.55rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-obsidian sm:text-[3.7rem] lg:text-[4.45rem]">
+            Turn Missed Real Estate Leads Into{" "}
+            <span className="font-serif font-normal italic tracking-normal text-emerald-deep">
+              Booked Revenue.
+            </span>
           </h1>
 
-          <p className="mt-5 max-w-[35rem] text-base leading-[1.68] text-muted sm:text-[1.12rem]">
-            Leadvertize helps real estate agencies and property developers{" "}
-            <strong className="font-semibold text-ink">
-              reactivate dormant leads, build investor trust, and book qualified
-              appointments
+          <p className="mx-auto mt-5 max-w-[39rem] text-base leading-relaxed text-muted sm:text-[1.12rem]">
+            Leadvertize is the AI Revenue Operations platform for real estate
+            agencies and property developers — connecting{" "}
+            <strong className="font-semibold text-obsidian">
+              dormant lead reactivation, investor authority, AI qualification,
+              and calendar booking
             </strong>{" "}
-            — with five connected AI engines working as one system, not five
-            disconnected tools.
+            in one guardrailed system.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          {/* Dual CTA Row */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
               onClick={onBookDemo}
-              className="bg-brand-gradient inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-7 py-3.5 text-[0.98rem] font-bold text-white shadow-[0_16px_32px_-12px_rgba(52,120,246,0.68)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-12px_rgba(52,120,246,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+              className="inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-obsidian px-7 py-3.5 text-[0.96rem] font-bold text-white shadow-[0_18px_36px_-14px_rgba(11,18,21,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-brand"
             >
-              Book a Demo
-              <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+              Book Your Live Demo
+              <ArrowRight className="h-4 w-4 text-emerald-300" aria-hidden="true" />
             </button>
 
             <a
               href="#engines"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border-[1.5px] border-line bg-white px-7 py-3.5 text-[0.98rem] font-bold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-electric hover:shadow-brand-sm"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-stone-line bg-white px-7 py-3.5 text-[0.96rem] font-bold text-obsidian shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-obsidian/30 hover:bg-ivory-deep"
             >
-              Explore the Platform
+              Explore 5 AI Engines
             </a>
           </div>
 
-          {/* Proof metrics */}
-          <div className="mt-10 grid max-w-[540px] grid-cols-3 divide-x divide-line border-t border-line/80 pt-7">
-            <div className="pr-4 sm:pr-6">
-              <div className="font-display text-2xl font-extrabold leading-none text-navy sm:text-[1.78rem]">
+          {/* Crisp Proof Pills */}
+          <div className="mx-auto mt-9 grid max-w-[660px] grid-cols-3 gap-3 sm:gap-5">
+            <div className="rounded-2xl border border-stone-line/90 bg-white/85 px-3 py-3.5 text-center shadow-2xs">
+              <div className="font-display text-2xl font-extrabold text-obsidian sm:text-[1.75rem]">
                 <AnimatedCounter target={50} />
               </div>
-              <p className="mt-2 text-xs font-semibold leading-snug text-muted sm:text-[0.82rem]">
-                Real estate companies worked with
+              <p className="mt-1 text-[0.72rem] font-semibold text-muted sm:text-xs">
+                Real estate firms worked with
               </p>
             </div>
-            <div className="px-4 sm:px-6">
-              <div className="font-display text-2xl font-extrabold leading-none text-navy sm:text-[1.78rem]">
+            <div className="rounded-2xl border border-stone-line/90 bg-white/85 px-3 py-3.5 text-center shadow-2xs">
+              <div className="font-display text-2xl font-extrabold text-obsidian sm:text-[1.75rem]">
                 <AnimatedCounter target={8} suffix=" yrs" />
               </div>
-              <p className="mt-2 text-xs font-semibold leading-snug text-muted sm:text-[0.82rem]">
-                Founder experience in marketing &amp; RevOps
+              <p className="mt-1 text-[0.72rem] font-semibold text-muted sm:text-xs">
+                Founder RevOps experience
               </p>
             </div>
-            <div className="pl-4 sm:pl-6">
-              <div className="font-display text-2xl font-extrabold leading-none text-navy sm:text-[1.78rem]">
+            <div className="rounded-2xl border border-stone-line/90 bg-white/85 px-3 py-3.5 text-center shadow-2xs">
+              <div className="font-display text-2xl font-extrabold text-obsidian sm:text-[1.75rem]">
                 <AnimatedCounter target={5} />
               </div>
-              <p className="mt-2 text-xs font-semibold leading-snug text-muted sm:text-[0.82rem]">
-                Connected AI engines in one platform
+              <p className="mt-1 text-[0.72rem] font-semibold text-muted sm:text-xs">
+                Connected AI engines
               </p>
             </div>
-          </div>
-
-          <div className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-[0.84rem]">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-teal" aria-hidden="true" />
-            <span>{pilotCohortLabel}</span>
           </div>
         </div>
 
-        {/* Right column — Upgraded Interactive Illustrative Dashboard */}
-        <div className="relative min-w-0 pt-4 lg:pt-0">
-          {/* Floating notification badge — top right */}
-          <div
-            aria-hidden="true"
-            className="animate-float-gentle shadow-brand absolute -top-4 right-2 z-20 hidden items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 backdrop-blur-sm sm:flex lg:-right-3 lg:-top-6"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal/12 text-teal">
-              <CalendarCheck2 className="h-5 w-5" />
-            </span>
-            <span className="leading-tight">
-              <strong className="block text-[0.86rem] font-bold text-ink">
-                Appointment booked
-              </strong>
-              <span className="text-[0.76rem] text-muted">
-                Qualified buyer · handed to sales
-              </span>
-            </span>
-          </div>
-
-          {/* Main Dashboard Card */}
+        {/* Full-Width Dark Obsidian Interactive Command Deck */}
+        <div className="mt-12 sm:mt-14">
           <div
             role="region"
-            aria-label="Illustrative Leadvertize Revenue Operations Dashboard"
-            className="shadow-brand relative z-10 rounded-[26px] border border-line bg-white p-5 sm:p-6"
+            aria-label="Illustrative Leadvertize Revenue Operations Command Deck"
+            className="shadow-dark-deck bg-dark-grid relative overflow-hidden rounded-[28px] bg-obsidian p-4 text-white sm:p-6 lg:p-7"
           >
-            {/* Window header */}
-            <div className="flex items-center gap-2.5 border-b border-line pb-4">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#F6C453]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#7ED3C6]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#9DBFEC]" />
-              </div>
-              <span className="ml-1 font-display text-[0.95rem] font-extrabold text-navy">
-                Revenue Operations
-              </span>
-              <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-teal/10 px-2.5 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-teal">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-                Live Pipeline
-              </span>
-            </div>
+            {/* Subtle top emerald accent hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent"
+            />
 
-            {/* KPI cards */}
-            <div className="my-4 grid grid-cols-3 gap-2.5 sm:gap-3">
-              <div className="rounded-2xl border border-line bg-surface p-3 sm:p-3.5">
-                <span className="block text-[0.66rem] font-bold uppercase tracking-[0.06em] text-muted sm:text-[0.7rem]">
-                  Dormant leads
-                </span>
-                <strong className="mt-1 block font-display text-lg font-extrabold text-navy sm:text-[1.32rem]">
-                  Imported
-                </strong>
-                <span className="mt-0.5 block text-[0.72rem] font-semibold text-teal">
-                  CRM + spreadsheets
-                </span>
-              </div>
-              <div className="rounded-2xl border border-line bg-surface p-3 sm:p-3.5">
-                <span className="block text-[0.66rem] font-bold uppercase tracking-[0.06em] text-muted sm:text-[0.7rem]">
-                  Reactivated
-                </span>
-                <strong className="mt-1 block font-display text-lg font-extrabold text-navy sm:text-[1.32rem]">
-                  Engaged
-                </strong>
-                <span className="mt-0.5 block text-[0.72rem] font-semibold text-teal">
-                  Personalised follow-up
-                </span>
-              </div>
-              <div className="rounded-2xl border border-line bg-surface p-3 sm:p-3.5">
-                <span className="block text-[0.66rem] font-bold uppercase tracking-[0.06em] text-muted sm:text-[0.7rem]">
-                  Appointments
-                </span>
-                <strong className="mt-1 block font-display text-lg font-extrabold text-navy sm:text-[1.32rem]">
-                  Booked
-                </strong>
-                <span className="mt-0.5 block text-[0.72rem] font-semibold text-teal">
-                  Qualified &amp; reminded
-                </span>
-              </div>
-            </div>
-
-            {/* Interactive Chart */}
-            <div className="rounded-2xl border border-line bg-surface p-4">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <strong className="block text-[0.86rem] font-bold text-navy">
-                    Lead engagement trajectory
-                  </strong>
-                  <span className="text-[0.74rem] font-medium text-muted">
-                    {CHART_WEEKS[activeBarIdx]?.week}:{" "}
-                    {CHART_WEEKS[activeBarIdx]?.label}
-                  </span>
+            {/* Top Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 </div>
-                <span className="rounded-lg bg-white px-2.5 py-1 text-[0.7rem] font-bold text-navy shadow-xs ring-1 ring-line">
-                  Reactivation wave
+                <span className="font-display text-sm font-bold tracking-tight text-white">
+                  Leadvertize RevOps Workspace
                 </span>
               </div>
 
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[0.72rem] font-bold text-emerald-300">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {scenario.statusTag}
+              </span>
+            </div>
+
+            {/* 3-Column Interactive Layout */}
+            <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.05fr)]">
+              {/* Column 1: Interactive Scenario Switcher */}
               <div
-                className="flex h-[98px] items-end gap-2"
-                role="list"
-                aria-label="Weekly reactivation progression"
+                role="tablist"
+                aria-label="Inspect Revenue Operations workflow stage"
+                className="flex flex-row gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
               >
-                {CHART_WEEKS.map((bar, idx) => {
-                  const isFocused = idx === activeBarIdx;
+                {DECK_SCENARIOS.map((item) => {
+                  const Icon = item.icon;
+                  const active = item.id === activeScenarioId;
                   return (
                     <button
-                      key={bar.week}
+                      key={item.id}
                       type="button"
-                      onMouseEnter={() => setActiveBarIdx(idx)}
-                      onFocus={() => setActiveBarIdx(idx)}
-                      onClick={() => setActiveBarIdx(idx)}
-                      aria-label={`${bar.week}: ${bar.label}`}
-                      className="group relative flex h-full flex-1 cursor-pointer flex-col items-center justify-end focus:outline-none"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveScenarioId(item.id)}
+                      className={`flex min-w-[185px] flex-1 cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-left transition-all lg:min-w-0 lg:flex-none ${
+                        active
+                          ? "border-emerald-400/45 bg-emerald-400/12 text-white shadow-xs"
+                          : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:bg-white/[0.06]"
+                      }`}
                     >
                       <span
-                        style={{ height: `${bar.pct}%` }}
-                        className={`w-full rounded-t-md rounded-b-[3px] transition-all duration-300 ${
-                          bar.accent
-                            ? "bg-gradient-to-b from-[#3CC6C0] to-teal"
-                            : "bg-gradient-to-b from-electric to-navy"
-                        } ${
-                          isFocused
-                            ? "ring-2 ring-electric/50 ring-offset-1 brightness-105"
-                            : "opacity-85 group-hover:opacity-100"
+                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                          active
+                            ? "bg-emerald-400 text-obsidian"
+                            : "bg-white/10 text-emerald-300"
                         }`}
-                      />
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <strong className="block text-xs font-bold sm:text-[0.82rem]">
+                          {item.label}
+                        </strong>
+                        <span className="mt-0.5 block text-[0.72rem] text-slate-400">
+                          {item.shortDesc}
+                        </span>
+                      </span>
                     </button>
                   );
                 })}
               </div>
-              <div className="mt-2 flex gap-2">
-                {CHART_WEEKS.map((bar, idx) => (
-                  <span
-                    key={bar.week}
-                    className={`flex-1 text-center text-[0.68rem] font-bold ${
-                      idx === activeBarIdx ? "text-navy" : "text-muted"
-                    }`}
-                  >
-                    {bar.week}
-                  </span>
-                ))}
-              </div>
-            </div>
 
-            {/* Interactive Stage Filter + Pipeline Activity */}
-            <div className="mt-4">
-              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[0.74rem] font-bold uppercase tracking-[0.08em] text-muted">
-                  Workflow Activity
-                </span>
-                <div
-                  className="inline-flex rounded-lg border border-line bg-surface p-0.5 text-[0.72rem] font-semibold"
-                  role="group"
-                  aria-label="Filter pipeline activity"
-                >
-                  {(
-                    [
-                      { key: "all", label: "All" },
-                      { key: "reactivated", label: "Reactivated" },
-                      { key: "qualifying", label: "Qualifying" },
-                      { key: "booked", label: "Booked" },
-                    ] as const
-                  ).map((tab) => (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setStageFilter(tab.key)}
-                      className={`cursor-pointer rounded-md px-2.5 py-1 transition-colors ${
-                        stageFilter === tab.key
-                          ? "bg-white font-bold text-navy shadow-xs"
-                          : "text-muted hover:text-navy"
-                      }`}
+              {/* Column 2: Stage KPIs + Momentum Chart */}
+              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-obsidian-soft/90 p-4 sm:p-5">
+                <div className="grid grid-cols-3 gap-2.5">
+                  {scenario.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="rounded-xl border border-white/8 bg-white/[0.03] p-3"
                     >
-                      {tab.label}
-                    </button>
+                      <span className="block text-[0.65rem] font-bold uppercase tracking-[0.08em] text-slate-400">
+                        {metric.label}
+                      </span>
+                      <strong className="mt-1 block font-display text-sm font-extrabold text-white sm:text-base">
+                        {metric.value}
+                      </strong>
+                      <span className="mt-0.5 block text-[0.68rem] text-emerald-300/90">
+                        {metric.note}
+                      </span>
+                    </div>
                   ))}
+                </div>
+
+                <div>
+                  <div className="mb-3 flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
+                      <TrendingUp className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                      Weekly pipeline momentum
+                    </span>
+                    <span className="text-[0.7rem] text-slate-400">
+                      Illustrative progression
+                    </span>
+                  </div>
+
+                  <div className="flex h-[108px] items-end gap-2">
+                    {scenario.bars.map((bar) => (
+                      <div
+                        key={bar.label}
+                        className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
+                      >
+                        <div className="flex w-full flex-1 items-end">
+                          <span
+                            style={{ height: `${bar.pct}%` }}
+                            className={`w-full rounded-t-md transition-all duration-500 ${
+                              bar.highlight
+                                ? "bg-gradient-to-t from-emerald-600 to-emerald-300"
+                                : "bg-white/18"
+                            }`}
+                          />
+                        </div>
+                        <span className="text-[0.66rem] font-semibold text-slate-400">
+                          {bar.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2">
-                {visibleRows.map((row) => (
-                  <div
-                    key={row.id}
-                    className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-2.5 transition-colors hover:border-electric/40"
-                  >
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br font-display text-xs font-extrabold text-white ${row.avatarClass}`}
-                    >
-                      {row.avatar}
+              {/* Column 3: Live Activity Feed */}
+              <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-obsidian-soft/90 p-4 sm:p-5">
+                <div>
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-[0.1em] text-slate-400">
+                      Pipeline Events
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <strong className="block truncate text-[0.86rem] font-bold text-ink">
-                        {row.title}
-                      </strong>
-                      <span className="block truncate text-[0.76rem] text-muted">
-                        {row.subtitle}
-                      </span>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-1 text-[0.7rem] font-extrabold ${row.chipClass}`}
-                    >
-                      {row.chipLabel}
+                    <span className="text-[0.7rem] font-semibold text-emerald-300">
+                      Live sync preview
                     </span>
                   </div>
-                ))}
+
+                  <div className="space-y-2.5">
+                    {scenario.feed.map((row) => (
+                      <div
+                        key={row.title}
+                        className="flex items-start gap-3 rounded-xl border border-white/8 bg-white/[0.03] p-3"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 font-display text-[0.7rem] font-extrabold text-emerald-300">
+                          {row.initials}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <strong className="block truncate text-xs font-bold text-white sm:text-[0.82rem]">
+                            {row.title}
+                          </strong>
+                          <span className="mt-0.5 block text-[0.72rem] leading-snug text-slate-400">
+                            {row.subtitle}
+                          </span>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.66rem] font-bold ${BADGE_TONE[row.badgeTone]}`}
+                        >
+                          {row.badge}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/8 px-3 py-2 text-[0.73rem] text-emerald-200">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <span>{scenario.guardrail}</span>
+                </div>
               </div>
             </div>
-
-            {/* Guardrail footer strip */}
-            <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-surface/80 px-3.5 py-2 text-[0.73rem] font-medium text-muted">
-              <span className="inline-flex items-center gap-1.5 text-navy">
-                <CheckCircle2 className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-                Human approval &amp; opt-out controls built in
-              </span>
-              <span className="hidden text-[0.7rem] text-muted sm:inline">
-                Interactive preview
-              </span>
-            </div>
           </div>
 
-          {/* Floating notification badge — bottom left */}
-          <div
-            aria-hidden="true"
-            className="animate-float-delayed shadow-brand absolute -left-4 bottom-12 z-20 hidden items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 backdrop-blur-sm xl:flex"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-electric/12 text-electric">
-              <TrendingUp className="h-5 w-5" />
+          {/* Clear PRD-compliant caption + launch geography strip */}
+          <div className="mt-4 flex flex-col items-center justify-between gap-2 px-1 text-xs text-muted sm:flex-row">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-brand" aria-hidden="true" />
+              Illustrative product concept — showing the workflow Leadvertize is built to deliver.
             </span>
-            <span className="leading-tight">
-              <strong className="block text-[0.86rem] font-bold text-ink">
-                Dormant lead revived
-              </strong>
-              <span className="text-[0.76rem] text-muted">
-                From spreadsheet to pipeline
-              </span>
+            <span className="font-semibold text-obsidian/80">
+              Launching in Dubai, UAE → Expanding to United Kingdom &amp; Pakistan
             </span>
           </div>
-
-          <p className="mt-4 text-center text-xs text-muted">
-            Illustrative product concept — showing the revenue workflow Leadvertize is built to deliver.
-          </p>
         </div>
       </div>
     </section>

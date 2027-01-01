@@ -2,12 +2,18 @@ import React from "react";
 
 interface BrandLogoProps {
   compact?: boolean;
+  tone?: "light" | "dark";
   idSuffix?: string;
 }
 
-export function BrandLogo({ compact = false, idSuffix = "nav" }: BrandLogoProps) {
-  const gradId = `leadvertize-grad-${idSuffix}`;
-  const size = compact ? 36 : 42;
+export function BrandLogo({
+  compact = false,
+  tone = "light",
+  idSuffix = "nav",
+}: BrandLogoProps) {
+  const gradId = `leadvertize-em-${idSuffix}`;
+  const size = compact ? 34 : 38;
+  const isDarkBg = tone === "dark";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -28,34 +34,50 @@ export function BrandLogo({ compact = false, idSuffix = "nav" }: BrandLogoProps)
             y2="4"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#173C70" />
-            <stop offset="0.55" stopColor="#3478F6" />
-            <stop offset="1" stopColor="#16A6A1" />
+            <stop stopColor={isDarkBg ? "#34D399" : "#0B1215"} />
+            <stop offset="0.55" stopColor="#059669" />
+            <stop offset="1" stopColor="#C89B3C" />
           </linearGradient>
         </defs>
+        <rect
+          x="2"
+          y="2"
+          width="44"
+          height="44"
+          rx="12"
+          fill={isDarkBg ? "rgba(255,255,255,0.06)" : "#0B1215"}
+          stroke={isDarkBg ? "rgba(255,255,255,0.14)" : "none"}
+        />
         <path
-          d="M10 6v30a4 4 0 0 0 4 4h24"
-          stroke={`url(#${gradId})`}
-          strokeWidth="6"
+          d="M14 12v20a3 3 0 0 0 3 3h18"
+          stroke="#FFFFFF"
+          strokeWidth="4.2"
           strokeLinecap="round"
         />
         <path
-          d="M15 33 L26 22 L35 13"
+          d="M19 29 L26 22 L33 15"
           stroke={`url(#${gradId})`}
-          strokeWidth="3.4"
+          strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity="0.55"
         />
-        <circle cx="15" cy="33" r="4.4" fill="#3478F6" />
-        <circle cx="26" cy="22" r="4.4" fill="#2B93C9" />
-        <circle cx="36" cy="12" r="5" fill="#16A6A1" />
+        <circle cx="19" cy="29" r="3" fill="#34D399" />
+        <circle cx="26" cy="22" r="3" fill="#10B981" />
+        <circle cx="33.5" cy="14.5" r="3.4" fill="#E5B95C" />
       </svg>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.22rem] font-extrabold tracking-[0.015em] text-ink">
+        <span
+          className={`font-display text-[1.1rem] font-extrabold tracking-[0.02em] ${
+            isDarkBg ? "text-white" : "text-obsidian"
+          }`}
+        >
           LEADVERTIZE
         </span>
-        <span className="mt-1 text-[0.58rem] font-bold uppercase tracking-[0.22em] text-teal">
+        <span
+          className={`mt-1 text-[0.56rem] font-bold uppercase tracking-[0.22em] ${
+            isDarkBg ? "text-emerald-400" : "text-emerald-deep"
+          }`}
+        >
           Revenue Operations
         </span>
       </span>
