@@ -1,165 +1,153 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  CalendarCheck2,
-  Check,
-  Database,
-  MessageSquareText,
-  Send,
-  ShieldCheck,
-} from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 
-interface StageItem {
-  id: string;
-  number: string;
-  label: string;
+interface ActItem {
+  roman: string;
+  code: string;
   title: string;
-  summary: string;
-  icon: typeof Database;
+  subtitle: string;
+  description: string;
   bullets: string[];
-  previewTitle: string;
-  previewBadge: string;
-  previewItems: { label: string; meta: string; status: string }[];
+  specHeader: string;
+  specBadge: string;
+  rows: { label: string; detail: string; status: string }[];
   guardrail: string;
 }
 
-const STAGES: StageItem[] = [
+const ACTS: ActItem[] = [
   {
-    id: "connect",
-    number: "01",
-    label: "Connect & Segment",
-    title: "Turn messy spreadsheets into clean buyer segments",
-    summary:
-      "Import leads from your CRM or CSV exports with automatic deduplication, field normalization, and consent eligibility checks.",
-    icon: Database,
+    roman: "I.",
+    code: "ACT 01 · DATA",
+    title: "Connect & Segment",
+    subtitle: "Clean dormant spreadsheets into eligible buyer lists.",
+    description:
+      "Import leads from your CRM or CSV exports with automatic deduplication, field normalization, and consent eligibility verification before a single message is drafted.",
     bullets: [
-      "Preview & validate CSV columns before committing records",
-      "Filter by property type, budget, location, and inactivity window",
-      "Automatically exclude opt-outs and suppressed contacts",
+      "Preview & validate CSV columns with row-level error summaries",
+      "Segment by location interest, property type, budget, and inactivity",
+      "Enforce opt-out suppression lists automatically",
     ],
-    previewTitle: "Audience Eligibility Preview",
-    previewBadge: "Consent Verified",
-    previewItems: [
+    specHeader: "Audience Eligibility Ledger",
+    specBadge: "CONSENT GATED",
+    rows: [
       {
         label: "Dubai Marina · 2BR Investors (90d+ cold)",
-        meta: "Valid phone/email · Opt-in confirmed",
-        status: "Eligible",
+        detail: "Valid phone/email · Lawful contact basis confirmed",
+        status: "ELIGIBLE",
       },
       {
         label: "Off-Plan Waterfront Enquiries",
-        meta: "Matched to Q2 developer launch inventory",
-        status: "Segmented",
+        detail: "Matched to active developer inventory",
+        status: "SEGMENTED",
       },
       {
-        label: "Unsubscribed / Do-Not-Contact Records",
-        meta: "Blocked automatically by suppression guard",
-        status: "Protected",
+        label: "Unsubscribed / Do-Not-Contact",
+        detail: "Suppressed automatically across all campaigns",
+        status: "BLOCKED",
       },
     ],
-    guardrail: "No contact is messaged just because they exist in an uploaded file.",
+    guardrail: "No contact is ever messaged simply because they appear in a CSV.",
   },
   {
-    id: "reactivate",
-    number: "02",
-    label: "Reactivate & Nurture",
-    title: "Launch personalised campaigns your team approves first",
-    summary:
-      "AI drafts contextual follow-ups grounded in your approved business knowledge and each lead’s history — waiting for human approval before sending.",
-    icon: Send,
+    roman: "II.",
+    code: "ACT 02 · OUTREACH",
+    title: "Draft & Approve",
+    subtitle: "Personalised reactivation gated by your team.",
+    description:
+      "Leadvertize drafts tailored messages using approved business facts and each prospect’s prior interest — pausing for human review and approval before controlled batch delivery.",
     bullets: [
-      "Personalised outreach tailored to past property interest",
-      "Mandatory human review and approval before campaign launch",
-      "Controlled send batches respecting local quiet hours",
+      "Personalised copy grounded in your brand voice and approved FAQs",
+      "Mandatory manager approval before outbound batches launch",
+      "Quiet-hour scheduling and instant stop-on-reply controls",
     ],
-    previewTitle: "Campaign Approval Gate",
-    previewBadge: "Human Review",
-    previewItems: [
+    specHeader: "Campaign Sign-Off Sheet",
+    specBadge: "HUMAN REVIEW",
+    rows: [
       {
-        label: "Draft Generated From Approved Property Brief",
-        meta: "Brand voice: Professional & advisory",
-        status: "Ready",
+        label: "Personalised Drafts Generated",
+        detail: "References buyer’s prior unit interest — zero generic fluff",
+        status: "DRAFTED",
       },
       {
         label: "Sales Manager Approval",
-        meta: "Previewed audience, copy, channel & schedule",
-        status: "Approved",
+        detail: "Audience, copy, channel, and schedule explicitly signed off",
+        status: "APPROVED",
       },
       {
-        label: "Auto-Stop Triggers Active",
-        meta: "Pauses immediately on reply or opt-out",
-        status: "Enabled",
+        label: "Auto-Stop Safeguards",
+        detail: "Halts sequence immediately upon reply or opt-out",
+        status: "ARMED",
       },
     ],
-    guardrail: "AI never silently launches or alters approved outbound campaigns.",
+    guardrail: "AI never silently launches or modifies approved outbound campaigns.",
   },
   {
-    id: "qualify",
-    number: "03",
-    label: "AI Qualify & Handoff",
-    title: "Answer enquiries promptly with instant human takeover",
-    summary:
-      "When a prospect replies, the AI Sales Agent captures location, budget, and timeline using only approved facts — or escalates straight to your advisor.",
-    icon: MessageSquareText,
+    roman: "III.",
+    code: "ACT 03 · INBOX",
+    title: "Qualify & Handoff",
+    subtitle: "Prompt AI replies with instant human takeover.",
+    description:
+      "Inbound replies are answered promptly using strictly approved property documentation — capturing budget, timeline, and purchase purpose before handing warm buyers to your advisors.",
     bullets: [
-      "Replies only from your verified agency knowledge base",
-      "Never invents availability, pricing, yields, or guarantees",
-      "One-click pause, assign, or human takeover in a shared inbox",
+      "Answers strictly from verified agency knowledge — never inventing prices",
+      "Captures location, property type, budget range, and purchase timeline",
+      "One-click human takeover, assignment, and pause from a shared inbox",
     ],
-    previewTitle: "Unified Conversation Inbox",
-    previewBadge: "Takeover Ready",
-    previewItems: [
+    specHeader: "Live Qualification Brief",
+    specBadge: "TAKEOVER READY",
+    rows: [
       {
-        label: "Buyer Question Answered From FAQ",
-        meta: "Community handover schedule shared accurately",
-        status: "AI Replied",
+        label: "Approved FAQ Response Sent",
+        detail: "Community overview & payment milestone shared accurately",
+        status: "AI ACTIVE",
       },
       {
-        label: "Qualification Summary Captured",
-        meta: "Budget range · Property type · Target timeline",
-        status: "Qualified",
+        label: "Investor Profile Structured",
+        detail: "Budget · Unit Type · Target Quarter logged to timeline",
+        status: "QUALIFIED",
       },
       {
-        label: "Custom Financing Query Detected",
-        meta: "Escalated cleanly to Senior Property Advisor",
-        status: "Handed Off",
+        label: "Bespoke Financing Question",
+        detail: "Escalated cleanly to Senior Property Advisor",
+        status: "ESCALATED",
       },
     ],
-    guardrail: "Low-confidence or bespoke questions automatically escalate to humans.",
+    guardrail: "Low-confidence or unapproved questions always escalate to a human.",
   },
   {
-    id: "book",
-    number: "04",
-    label: "Book & Measure",
-    title: "Fill advisor calendars and track every revenue stage",
-    summary:
-      "Qualified buyers book directly into your calendar with automated reminders, while leadership sees clear funnel progression from enquiry to meeting.",
-    icon: CalendarCheck2,
+    roman: "IV.",
+    code: "ACT 04 · REVENUE",
+    title: "Book & Attribute",
+    subtitle: "Fill advisor calendars with transparent pipeline proof.",
+    description:
+      "Qualified buyers book directly into supported calendars with reminders and full conversation briefs, while leadership tracks every stage from dormant contact to confirmed meeting.",
     bullets: [
-      "Timezone-aware calendar booking & automated reminders",
-      "Structured conversation summary attached for your advisor",
-      "Clear reporting on replies, opt-outs, and confirmed meetings",
+      "Timezone-aware calendar booking & automated attendance reminders",
+      "Structured handover brief attached directly to each appointment",
+      "Clear stage progression reporting with defined measurement windows",
     ],
-    previewTitle: "Revenue Operations Funnel",
-    previewBadge: "Full Attribution",
-    previewItems: [
+    specHeader: "Revenue Attribution Report",
+    specBadge: "RECONCILED",
+    rows: [
       {
-        label: "Advisor Consultation Scheduled",
-        meta: "Linked to original reactivation campaign & owner",
-        status: "Booked",
+        label: "Consultation Confirmed",
+        detail: "Linked to originating reactivation wave & advisor",
+        status: "BOOKED",
       },
       {
-        label: "Attendance Reminder Delivered",
-        meta: "Reduces no-shows with clear reschedule link",
-        status: "Confirmed",
+        label: "Pre-Call Reminder Delivered",
+        detail: "Attendance confirmed with easy reschedule option",
+        status: "CONFIRMED",
       },
       {
-        label: "Pipeline Reporting Reconciled",
-        meta: "Transparent definitions & reporting windows",
-        status: "Measured",
+        label: "Funnel Metrics Logged",
+        detail: "Replies, opt-outs, and meetings reconciled accurately",
+        status: "MEASURED",
       },
     ],
-    guardrail: "Appointments are tracked transparently — never overstated as closed sales.",
+    guardrail: "Appointments are reported transparently — never overstated as closed sales.",
   },
 ];
 
@@ -173,157 +161,168 @@ const FIVE_ENGINES = [
 
 export function PlatformSection() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const stage = STAGES[activeIdx];
+  const act = ACTS[activeIdx];
 
   return (
     <section
       id="how-it-works"
-      className="bg-carbon-grid relative bg-carbon py-20 text-white lg:py-24"
+      className="border-b border-espresso-card bg-espresso py-20 text-paper lg:py-28"
     >
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-6">
-        <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-bright">
-            How It Works
-          </span>
-          <h2 className="mt-3 text-3xl font-extrabold leading-[1.12] text-white sm:text-4xl">
-            Four clear steps from dormant lead to booked meeting.
-          </h2>
-          <p className="mt-3.5 text-base text-slate-400">
-            Simple for your sales team to run. Built with consent and approval
-            guardrails underneath.
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-10 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-terracotta-light">
+              02 / The System
+            </span>
+            <h2 className="font-editorial mt-3 text-3xl font-medium leading-[1.08] text-paper sm:text-[2.8rem]">
+              Four acts from dormant contact to{" "}
+              <span className="italic text-terracotta-light">
+                booked meeting.
+              </span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-relaxed text-stone-400">
+            Select a chapter to inspect how Leadvertize keeps your team in
+            control at every step.
           </p>
         </div>
 
-        {/* Crisp 4-Stage Stepper */}
-        <div
-          role="tablist"
-          aria-label="Leadvertize 4-stage workflow"
-          className="mt-10 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3"
-        >
-          {STAGES.map((item, idx) => {
-            const Icon = item.icon;
-            const selected = idx === activeIdx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveIdx(idx)}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition-all sm:p-4 ${
-                  selected
-                    ? "border-white/25 bg-white/[0.08] text-white"
-                    : "border-white/10 bg-transparent text-slate-400 hover:border-white/20 hover:bg-white/[0.03] hover:text-slate-200"
-                }`}
-              >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
-                    selected
-                      ? "bg-cobalt text-white"
-                      : "bg-white/8 text-slate-400"
+        {/* Interactive Chapter Selector (Left) + Architectural Spec Sheet (Right) */}
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Chapters (5 cols) */}
+          <div
+            role="tablist"
+            aria-label="Four acts of Leadvertize"
+            className="divide-y divide-white/10 border-b border-white/10 lg:col-span-5"
+          >
+            {ACTS.map((item, idx) => {
+              const selected = idx === activeIdx;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveIdx(idx)}
+                  className={`group flex w-full cursor-pointer items-baseline gap-5 py-6 text-left transition-all ${
+                    selected ? "text-paper" : "text-stone-400 hover:text-stone-200"
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[0.66rem] font-semibold uppercase tracking-wider text-slate-400">
-                    Step {item.number}
+                  <span
+                    className={`font-editorial text-2xl italic transition-colors ${
+                      selected ? "text-terracotta-light" : "text-stone-500"
+                    }`}
+                  >
+                    {item.roman}
                   </span>
-                  <strong className="block truncate text-xs font-semibold text-white sm:text-sm">
-                    {item.label}
-                  </strong>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Stage Detail Surface */}
-        <div
-          key={stage.id}
-          role="tabpanel"
-          className="mt-5 grid grid-cols-1 gap-8 rounded-2xl border border-white/10 bg-carbon-soft p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
-        >
-          <div className="lg:col-span-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-teal-bright">
-              Stage {stage.number} · {stage.label}
-            </span>
-            <h3 className="mt-2.5 text-2xl font-bold leading-tight text-white sm:text-[1.7rem]">
-              {stage.title}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-              {stage.summary}
-            </p>
-
-            <ul className="mt-6 space-y-3">
-              {stage.bullets.map((bullet) => (
-                <li
-                  key={bullet}
-                  className="flex items-start gap-3 text-sm text-slate-200"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal/20 text-teal-bright">
-                    <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
-                  </span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono-tech block text-[0.65rem] uppercase tracking-[0.14em] text-stone-500">
+                      {item.code}
+                    </span>
+                    <strong className="font-editorial mt-1 block text-2xl font-medium tracking-[-0.02em] sm:text-[1.7rem]">
+                      {item.title}
+                    </strong>
+                    {selected && (
+                      <p className="mt-2 text-sm leading-relaxed text-stone-300">
+                        {item.subtitle}
+                      </p>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-carbon p-5 sm:p-6 lg:col-span-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-              <strong className="font-display text-sm font-bold text-white">
-                {stage.previewTitle}
-              </strong>
-              <span className="rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[0.68rem] font-semibold text-slate-300">
-                {stage.previewBadge}
+          {/* Right Spec Sheet (7 cols) */}
+          <div
+            key={act.code}
+            role="tabpanel"
+            className="border border-white/15 bg-espresso-soft p-6 sm:p-8 lg:col-span-7 lg:p-10"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-5">
+              <div>
+                <span className="font-mono-tech text-[0.68rem] uppercase tracking-[0.14em] text-terracotta-light">
+                  {act.code}
+                </span>
+                <h3 className="font-editorial mt-1 text-2xl font-medium text-paper">
+                  {act.specHeader}
+                </h3>
+              </div>
+              <span className="font-mono-tech border border-terracotta-light/40 bg-terracotta/15 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-terracotta-light">
+                {act.specBadge}
               </span>
             </div>
 
-            <div className="mt-4 space-y-2.5">
-              {stage.previewItems.map((item) => (
+            <p className="mt-5 text-sm leading-relaxed text-stone-300 sm:text-[0.95rem]">
+              {act.description}
+            </p>
+
+            {/* Clean Ledger Rows */}
+            <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+              {act.rows.map((row) => (
                 <div
-                  key={item.label}
-                  className="flex items-start justify-between gap-3 rounded-lg border border-white/8 bg-white/[0.02] p-3.5"
+                  key={row.label}
+                  className="flex items-start justify-between gap-4 py-3.5"
                 >
                   <div className="min-w-0">
-                    <strong className="block text-xs font-semibold text-white sm:text-sm">
-                      {item.label}
+                    <strong className="block text-sm font-semibold text-paper">
+                      {row.label}
                     </strong>
-                    <span className="mt-0.5 block text-xs text-slate-400">
-                      {item.meta}
+                    <span className="mt-0.5 block text-xs text-stone-400">
+                      {row.detail}
                     </span>
                   </div>
-                  <span className="shrink-0 rounded-full bg-teal/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-teal-bright">
-                    {item.status}
+                  <span className="font-mono-tech shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-terracotta-light">
+                    {row.status}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs text-slate-300">
+            {/* Key Capabilities */}
+            <ul className="mt-6 space-y-2.5">
+              {act.bullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-200 sm:text-sm"
+                >
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-terracotta-light"
+                    aria-hidden="true"
+                  />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex items-center gap-2.5 border-t border-white/12 pt-5 text-xs text-stone-300">
               <ShieldCheck
-                className="h-4 w-4 shrink-0 text-teal-bright"
+                className="h-4 w-4 shrink-0 text-terracotta-light"
                 aria-hidden="true"
               />
-              <span>{stage.guardrail}</span>
+              <span>{act.guardrail}</span>
             </div>
           </div>
         </div>
 
-        {/* Quiet 5-Engine Architecture Strip */}
-        <div className="mt-7 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-          <span className="mr-1 font-medium text-slate-500">
-            5 connected engines:
+        {/* Architectural Footer Ticker of the 5 Engines */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6">
+          <span className="font-mono-tech text-[0.68rem] uppercase tracking-[0.16em] text-stone-400">
+            5 Connected Engines
           </span>
-          {FIVE_ENGINES.map((engine) => (
-            <span
-              key={engine}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-medium text-slate-300"
-            >
-              {engine}
-            </span>
-          ))}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {FIVE_ENGINES.map((engine, i) => (
+              <span
+                key={engine}
+                className="font-mono-tech text-xs text-stone-300"
+              >
+                <span className="mr-1.5 text-terracotta-light">0{i + 1}</span>
+                {engine}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

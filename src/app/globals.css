@@ -1,24 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Crisp Monochrome Foundation (90% of UI) */
-  --color-carbon: #0A0E17;
-  --color-carbon-soft: #111827;
-  --color-carbon-muted: #1E293B;
-  --color-slate-body: #525B6B;
-  --color-slate-subtle: #71717A;
-  --color-surface: #F8FAFC;
-  --color-surface-subtle: #F4F5F7;
-  --color-hairline: #E5E7EB;
+  /* Architectural Print & Warm Stone Palette (Non-Generic, Human-Crafted) */
+  --color-limestone: #F3EFE6;
+  --color-paper: #FAF8F3;
+  --color-sand: #E6DFD1;
+  --color-espresso: #141413;
+  --color-espresso-soft: #1E1D1B;
+  --color-espresso-card: #262522;
+  --color-charcoal: #524E47;
+  --color-stone-muted: #7C766C;
+  --color-rule: #D9D1C3;
 
-  /* Precision Logo Accents (used sparingly so the brand mark shines) */
-  --color-cobalt: #2563EB;
-  --color-ocean: #2B95C6;
-  --color-teal: #0D9488;
-  --color-teal-bright: #14B8A6;
+  /* Signature Warm Architectural Accents */
+  --color-terracotta: #C84B31;
+  --color-terracotta-dark: #A63A23;
+  --color-terracotta-light: #E87A5D;
+  --color-sage: #2D5A4C;
+  --color-sage-soft: #E5EFEA;
+  --color-ochre: #B68A3A;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-editorial), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 html {
@@ -27,63 +31,47 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #0A0E17;
+  background-color: #F3EFE6;
+  color: #141413;
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.03em;
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
-/* Hairline architectural grid — whisper subtle */
-.bg-subtle-grid {
-  background-image:
-    linear-gradient(rgba(10, 14, 23, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 14, 23, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+.font-mono-tech {
+  font-family: var(--font-mono);
 }
 
-.bg-carbon-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* Subtle paper grain & architectural rule styling */
+.shadow-folio {
+  box-shadow: 0 24px 55px -28px rgba(20, 20, 19, 0.22);
 }
 
-/* Ultra-clean neutral shadows (Mercury / Vercel style) */
-.shadow-crisp {
-  box-shadow: 0 1px 2px rgba(10, 14, 23, 0.04), 0 16px 40px -22px rgba(10, 14, 23, 0.12);
-}
-
-.shadow-card-clean {
-  box-shadow: 0 1px 2px rgba(10, 14, 23, 0.04), 0 8px 24px -16px rgba(10, 14, 23, 0.09);
-}
-
-@keyframes pulse-dot {
+@keyframes pulse-clay {
   0% {
-    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
+    box-shadow: 0 0 0 0 rgba(200, 75, 49, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(13, 148, 136, 0);
+    box-shadow: 0 0 0 7px rgba(200, 75, 49, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+    box-shadow: 0 0 0 0 rgba(200, 75, 49, 0);
   }
 }
 
-.animate-pulse-dot {
-  animation: pulse-dot 2.4s infinite;
+.animate-pulse-clay {
+  animation: pulse-clay 2.5s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-pulse-dot {
+  .animate-pulse-clay {
     animation: none !important;
   }
 }

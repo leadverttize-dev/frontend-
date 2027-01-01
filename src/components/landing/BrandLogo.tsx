@@ -11,14 +11,12 @@ export function BrandLogo({
   tone = "light",
   idSuffix = "nav",
 }: BrandLogoProps) {
-  const lGradId = `leadvertize-l-${idSuffix}`;
-  const pathGradId = `leadvertize-path-${idSuffix}`;
-  const size = compact ? 32 : 36;
+  const size = compact ? 30 : 34;
   const isDarkBg = tone === "dark";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
-      {/* Faithful vector mark matching the Leadvertize brand logo */}
+      {/* Geometric L-node brand mark harmonized cleanly with the editorial palette */}
       <svg
         width={size}
         height={size}
@@ -27,66 +25,44 @@ export function BrandLogo({
         aria-hidden="true"
         className="shrink-0"
       >
-        <defs>
-          <linearGradient
-            id={lGradId}
-            x1="10"
-            y1="8"
-            x2="38"
-            y2="40"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#2F76F6" />
-            <stop offset="52%" stopColor="#143A78" />
-            <stop offset="100%" stopColor="#2F76F6" />
-          </linearGradient>
-          <linearGradient
-            id={pathGradId}
-            x1="15"
-            y1="33"
-            x2="36"
-            y2="13"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#6BA0FA" />
-            <stop offset="55%" stopColor="#5BB0D8" />
-            <stop offset="100%" stopColor="#3BBAB6" />
-          </linearGradient>
-        </defs>
-
         <path
           d="M11 8v27a5 5 0 0 0 5 5h23"
-          stroke={`url(#${lGradId})`}
-          strokeWidth="6.2"
+          stroke={isDarkBg ? "#FAF8F3" : "#141413"}
+          strokeWidth="5.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M16 33 L26.5 22.5 L36.5 13"
-          stroke={`url(#${pathGradId})`}
-          strokeWidth="3.8"
+          stroke={isDarkBg ? "#E87A5D" : "#C84B31"}
+          strokeWidth="3.4"
           strokeLinecap="round"
-          opacity="0.72"
+          opacity="0.55"
         />
-        <circle cx="16" cy="33" r="4.5" fill="#2F76F6" />
-        <circle cx="26.5" cy="22.5" r="4.6" fill="#2B95C6" />
-        <circle cx="36.5" cy="13" r="5.2" fill="#139E9B" />
+        <circle cx="16" cy="33" r="4.3" fill={isDarkBg ? "#FAF8F3" : "#141413"} />
+        <circle cx="26.5" cy="22.5" r="4.4" fill="#B68A3A" />
+        <circle
+          cx="36.5"
+          cy="13"
+          r="5"
+          fill={isDarkBg ? "#E87A5D" : "#C84B31"}
+        />
       </svg>
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[1.08rem] font-extrabold tracking-[0.01em] ${
-            isDarkBg ? "text-white" : "text-carbon"
+          className={`font-editorial text-[1.22rem] font-semibold tracking-[-0.02em] ${
+            isDarkBg ? "text-paper" : "text-espresso"
           }`}
         >
-          LEADVERTIZE
+          Leadvertize
         </span>
         <span
-          className={`mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.2em] ${
-            isDarkBg ? "text-slate-400" : "text-slate-subtle"
+          className={`font-mono-tech mt-0.5 text-[0.55rem] uppercase tracking-[0.22em] ${
+            isDarkBg ? "text-stone-400" : "text-stone-muted"
           }`}
         >
-          Revenue Operations
+          RevOps · Real Estate
         </span>
       </span>
     </span>
