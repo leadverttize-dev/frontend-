@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { MapPin } from "lucide-react";
-import muradButtPortrait from "../../../public/images/murad-butt.jpg";
+import muradButtPortrait from "../../../public/images/murad-butt.png";
 
 export function TrustSection() {
   return (
