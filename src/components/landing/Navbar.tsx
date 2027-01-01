@@ -9,6 +9,8 @@ interface NavbarProps {
   onBookDemo: () => void;
 }
 
+const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL || "/login";
+
 const LINKS = [
   { id: "product", label: "Product", href: "#product" },
   { id: "why", label: "Why Leadvertize", href: "#why" },
@@ -61,6 +63,12 @@ export function Navbar({ onBookDemo }: NavbarProps) {
 
         <div className="hidden items-center gap-2.5 md:flex">
           <ThemeToggle />
+          <a
+            href={LOGIN_URL}
+            className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-line bg-card px-4 py-2 text-sm font-semibold text-petrol transition-colors hover:border-petrol/25 hover:bg-aqua-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+          >
+            Log In
+          </a>
           <button
             type="button"
             onClick={onBookDemo}
@@ -106,6 +114,13 @@ export function Navbar({ onBookDemo }: NavbarProps) {
                 {link.label}
               </a>
             ))}
+            <a
+              href={LOGIN_URL}
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-line bg-inner px-4 py-2.5 text-sm font-semibold text-petrol transition-colors hover:bg-aqua-wash"
+            >
+              Log In
+            </a>
             <button
               type="button"
               onClick={() => {
