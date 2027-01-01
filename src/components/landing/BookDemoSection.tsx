@@ -108,6 +108,19 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
     }
   }, []);
 
+  useEffect(() => {
+    // Keep selections valid if the remote landing config differs from defaults.
+    setForm((prev) => ({
+      ...prev,
+      databaseSize: config.databaseSizes.includes(prev.databaseSize)
+        ? prev.databaseSize
+        : (config.databaseSizes[0] ?? prev.databaseSize),
+      preferredTimeSlot: config.demoSlots.includes(prev.preferredTimeSlot)
+        ? prev.preferredTimeSlot
+        : (config.demoSlots[0] ?? prev.preferredTimeSlot),
+    }));
+  }, [config.databaseSizes, config.demoSlots]);
+
   const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (fieldErrors[key]) {
@@ -315,7 +328,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                 aria-live="polite"
                 className="flex h-full flex-col items-center justify-center py-6 text-center"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-lime-soft text-petrol dark:text-lime">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-lime-soft text-petrol">
                   <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </div>
                 <span className="mt-4 rounded-md border border-line bg-surface px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-petrol">
@@ -396,7 +409,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span
                       className={`h-1.5 w-8 rounded-full transition-colors ${
-                        step >= 1 ? "bg-petrol dark:bg-lime" : "bg-line"
+                        step >= 1 ? "bg-petrol" : "bg-line"
                       }`}
                     />
                     <span
@@ -539,7 +552,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               }
                               className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-petrol-fixed bg-petrol-fixed text-white dark:border-lime dark:bg-lime dark:text-petrol-fixed"
+                                  ? "border-petrol-fixed bg-petrol-fixed text-white"
                                   : "border-line bg-inner text-petrol hover:border-petrol/30"
                               }`}
                             >
@@ -553,11 +566,11 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="mt-2 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-petrol-fixed-soft dark:bg-lime dark:text-petrol-fixed dark:hover:bg-lime/90"
+                      className="mt-2 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-petrol-fixed-soft"
                     >
                       Continue to Scheduling
                       <ArrowRight
-                        className="h-4 w-4 text-lime dark:text-petrol-fixed"
+                        className="h-4 w-4 text-lime"
                         aria-hidden="true"
                       />
                     </button>
@@ -578,11 +591,44 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               onClick={() => updateField("market", option.value)}
                               className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-petrol-fixed bg-petrol-fixed text-white dark:border-lime dark:bg-lime dark:text-petrol-fixed"
+                                  ? "border-petrol-fixed bg-petrol-fixed text-white"
                                   : "border-line bg-inner text-petrol hover:border-petrol/30"
                               }`}
                             >
                               {option.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span
+                        id="demo-databaseSize-label"
+                        className="mb-2 block text-xs font-semibold text-petrol"
+                      >
+                        Current Database Size
+                      </span>
+                      <div
+                        role="group"
+                        aria-labelledby="demo-databaseSize-label"
+                        className="flex flex-wrap gap-2"
+                      >
+                        {config.databaseSizes.map((size) => {
+                          const active = form.databaseSize === size;
+                          return (
+                            <button
+                              key={size}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => updateField("databaseSize", size)}
+                              className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                                active
+                                  ? "border-petrol-fixed bg-petrol-fixed text-white"
+                                  : "border-line bg-inner text-petrol hover:border-petrol/30"
+                              }`}
+                            >
+                              {size}
                             </button>
                           );
                         })}
@@ -646,7 +692,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               onClick={() => updateField("preferredTimeSlot", slot)}
                               className={`cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-petrol bg-lime-soft text-petrol dark:border-lime dark:text-lime"
+                                  ? "border-petrol bg-lime-soft text-petrol"
                                   : "border-line bg-inner text-petrol hover:border-petrol/30"
                               }`}
                             >
@@ -719,7 +765,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex min-h-[48px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-6 text-sm font-semibold text-white transition-colors hover:bg-petrol-fixed-soft disabled:opacity-70 dark:bg-lime dark:text-petrol-fixed dark:hover:bg-lime/90"
+                        className="inline-flex min-h-[48px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-6 text-sm font-semibold text-white transition-colors hover:bg-petrol-fixed-soft disabled:opacity-70"
                       >
                         {submitting ? (
                           <>
@@ -730,7 +776,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           <>
                             Confirm Demo Request
                             <ArrowRight
-                              className="h-4 w-4 text-lime dark:text-petrol-fixed"
+                              className="h-4 w-4 text-lime"
                               aria-hidden="true"
                             />
                           </>

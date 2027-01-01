@@ -183,11 +183,11 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onBookDemo}
-                className="inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-7 py-3 text-sm font-semibold text-white shadow-card-clean transition-all hover:-translate-y-0.5 hover:bg-petrol-fixed-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:bg-lime dark:text-petrol-fixed dark:hover:bg-lime/90"
+                className="inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol-fixed px-7 py-3 text-sm font-semibold text-white shadow-card-clean transition-all hover:-translate-y-0.5 hover:bg-petrol-fixed-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
               >
                 Book a Demo
                 <ArrowRight
-                  className="h-4 w-4 text-lime dark:text-petrol-fixed"
+                  className="h-4 w-4 text-lime"
                   aria-hidden="true"
                 />
               </button>
@@ -239,7 +239,7 @@ export function HeroSection({
                         onClick={() => setActiveTab(tab.id)}
                         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${
                           active
-                            ? "bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
+                            ? "bg-petrol-fixed text-white"
                             : "text-petrol-muted hover:text-petrol"
                         }`}
                       >
@@ -291,7 +291,7 @@ export function HeroSection({
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-1 text-[0.7rem] font-semibold ${
                             row.highlight === "lime"
-                              ? "bg-lime-soft text-petrol dark:text-lime"
+                              ? "bg-lime-soft text-petrol"
                               : row.highlight === "coral"
                                 ? "bg-coral/12 text-coral-deep"
                                 : "bg-surface text-petrol-muted ring-1 ring-line"

@@ -185,7 +185,7 @@ export function ChatWidget({ onBookDemo }: ChatWidgetProps) {
                   <div
                     className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-[0.83rem] leading-relaxed ${
                       isUser
-                        ? "rounded-br-sm bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
+                        ? "rounded-br-sm bg-petrol-fixed text-white"
                         : "rounded-bl-sm border border-line bg-inner text-petrol"
                     }`}
                   >
@@ -198,7 +198,7 @@ export function ChatWidget({ onBookDemo }: ChatWidgetProps) {
                         setOpen(false);
                         onBookDemo();
                       }}
-                      className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-lime-soft px-3 py-1.5 text-xs font-semibold text-petrol transition-colors hover:bg-lime dark:text-lime dark:hover:text-petrol-fixed"
+                      className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-lime-soft px-3 py-1.5 text-xs font-semibold text-petrol transition-colors hover:bg-lime"
                     >
                       Book a Demo
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -251,7 +251,7 @@ export function ChatWidget({ onBookDemo }: ChatWidgetProps) {
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-petrol-fixed text-white transition-colors hover:bg-petrol-fixed-soft disabled:cursor-not-allowed disabled:opacity-45 dark:bg-lime dark:text-petrol-fixed"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-petrol-fixed text-white transition-colors hover:bg-petrol-fixed-soft disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -265,7 +265,7 @@ export function ChatWidget({ onBookDemo }: ChatWidgetProps) {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Close Leadvertize chat" : "Open Leadvertize chat"}
-        className="group relative inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-petrol-fixed text-white shadow-[0_14px_32px_-8px_rgba(11,32,39,0.55)] ring-1 ring-white/10 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:bg-[#131C22] dark:ring-white/15"
+        className="group relative inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-petrol-fixed text-white shadow-[0_14px_32px_-8px_rgba(11,32,39,0.55)] ring-1 ring-white/10 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
       >
         {open ? (
           <X className="h-6 w-6 text-white" aria-hidden="true" />

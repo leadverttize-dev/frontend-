@@ -86,7 +86,7 @@ export function ValueSection() {
               onClick={() => setMode("before")}
               className={`cursor-pointer rounded-lg px-4 py-2 transition-colors ${
                 mode === "before"
-                  ? "bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
+                  ? "bg-petrol-fixed text-white"
                   : "text-petrol-muted hover:text-petrol"
               }`}
             >
@@ -99,7 +99,7 @@ export function ValueSection() {
               onClick={() => setMode("after")}
               className={`cursor-pointer rounded-lg px-4 py-2 transition-colors ${
                 mode === "after"
-                  ? "bg-petrol-fixed text-white dark:bg-lime dark:text-petrol-fixed"
+                  ? "bg-petrol-fixed text-white"
                   : "text-petrol-muted hover:text-petrol"
               }`}
             >
@@ -124,7 +124,7 @@ export function ValueSection() {
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold ${
                       mode === "after"
-                        ? "bg-lime-soft text-petrol dark:text-lime"
+                        ? "bg-lime-soft text-petrol"
                         : "bg-coral/12 text-coral-deep"
                     }`}
                   >

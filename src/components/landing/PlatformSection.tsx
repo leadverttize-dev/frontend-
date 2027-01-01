@@ -234,7 +234,7 @@ export function PlatformSection() {
                   onClick={() => setActiveIdx(idx)}
                   className={`flex cursor-pointer flex-col rounded-xl border p-4 text-left transition-all ${
                     selected
-                      ? "border-petrol bg-card shadow-card-clean dark:border-lime/55"
+                      ? "border-petrol bg-card shadow-card-clean"
                       : "border-line bg-card/55 text-petrol-muted hover:border-petrol/25 hover:bg-card"
                   }`}
                 >
@@ -284,7 +284,7 @@ export function PlatformSection() {
                     key={bullet}
                     className="flex items-start gap-2.5 text-sm text-petrol"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime-soft text-petrol dark:text-lime">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime-soft text-petrol">
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                     </span>
                     <span>{bullet}</span>
@@ -317,7 +317,7 @@ export function PlatformSection() {
                         {item.meta}
                       </span>
                     </div>
-                    <span className="shrink-0 rounded-full bg-lime-soft px-2.5 py-0.5 text-[0.68rem] font-semibold text-petrol dark:text-lime">
+                    <span className="shrink-0 rounded-full bg-lime-soft px-2.5 py-0.5 text-[0.68rem] font-semibold text-petrol">
                       {item.status}
                     </span>
                   </div>

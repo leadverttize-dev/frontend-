@@ -2,7 +2,7 @@
 
 Next.js (App Router) + React + Tailwind CSS frontend for **Leadvertize — AI-Powered Revenue Operations for Real Estate**.
 
-> **Scope note:** This repository implements only the focused **Landing Page** (`/`, `src/app/page.tsx`) with all landing components isolated under `src/components/landing/`, leaving `/pricing`, `/platform`, `/about`, `/login`, and dashboard routes clean for teammates to build.
+> **Scope note:** This repository implements the focused **Landing Page** (`/`, `src/app/page.tsx`) with all landing components isolated under `src/components/landing/`, leaving `/pricing`, `/platform`, `/about`, `/login`, and dashboard routes clean for teammates to build.
 
 ## Quick Start
 
@@ -14,12 +14,29 @@ npm run dev
 
 Open `http://localhost:3000` (with the Express backend running on `http://localhost:5000`).
 
+## Scripts
+
+- `npm run dev` — Start the Next.js dev server (Turbopack)
+- `npm run build` — Production build
+- `npm run start` — Serve the production build
+- `npm run typecheck` — Generate Next.js route types (`next typegen`) and run `tsc --noEmit`
+
 ## Design & Architecture
 
-- **Logo-Matched Brand Identity:** Deep Royal Navy (`#143A78`), Vibrant Blue (`#2F76F6`), Ocean Cyan (`#2B95C6`), Emerald Teal (`#139E9B`), Midnight Navy (`#0B192C`), and clean Ice Mist (`#F6F9FD`) surfaces.
+- **Brand Palette:** Pure white page with soft ice-aqua surfaces (`#EEF7F8`, `#E3F1F3`), deep Petrol ink (`#0B2027`), Lime accent (`#C8F560`), and Coral accent (`#FF6B4A`). Fonts: Space Grotesk (headings) + Plus Jakarta Sans (body).
 - **Focused, Uncluttered 5-Section Flow:**
-  1. **Hero (`HeroSection.tsx`)** — Clean positioning + interactive 3-node Lead-to-Appointment preview mirroring the Leadvertize logo.
-  2. **Why Leadvertize (`ValueSection.tsx`)** — 3 clear value pillars + compact Today vs. Leadvertize comparison switcher.
-  3. **How It Works (`PlatformSection.tsx`)** — Deep Midnight Navy 4-stage interactive workflow stepper (`Connect & Segment → Reactivate & Nurture → AI Qualify & Handoff → Book & Measure`).
-  4. **Operator Trust (`TrustSection.tsx`)** — Compact founder story card with verified experience highlights.
-  5. **2-Step Book a Demo (`BookDemoSection.tsx`)** — Progressive 2-step booking form with pill selectors, timezone detection, and live Express backend integration (`POST /api/v1/demo-requests` & `POST /api/v1/pilot-updates`).
+  1. **Hero (`HeroSection.tsx`)** — Positioning, trust strip, and an interactive 3-tab product workspace preview (Dormant Leads / AI Sales Inbox / Booked Meetings).
+  2. **Why Leadvertize (`ValueSection.tsx`)** — Today (Manual) vs. With Leadvertize comparison switcher.
+  3. **How It Works (`PlatformSection.tsx`)** — 4-stage interactive workflow (Connect & Segment → Draft & Approve → Qualify & Handoff → Book & Measure) plus the "Five connected engines" dark band.
+  4. **Operator Trust (`TrustSection.tsx`)** — Founder story card with verified experience highlights.
+  5. **2-Step Book a Demo (`BookDemoSection.tsx`)** — Progressive 2-step booking form with pill selectors, timezone detection, and live Express backend integration.
+- **Landing Assistant (`ChatWidget.tsx`)** — Floating guardrailed chat widget wired to `POST /api/v1/chat`.
+
+## Backend Integration
+
+All API calls live in `src/lib/api.ts` and target `NEXT_PUBLIC_API_URL` (defaults to `http://localhost:5000`):
+
+- `GET /api/v1/landing/config` — Dynamic pilot status, demo slots, and database-size options (falls back to bundled defaults if unreachable)
+- `POST /api/v1/demo-requests` — 2-step demo booking submission
+- `POST /api/v1/pilot-updates` — Pilot rollout email subscription
+- `POST /api/v1/chat` — Guardrailed landing assistant replies
