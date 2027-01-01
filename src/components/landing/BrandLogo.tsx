@@ -25,7 +25,7 @@ export function BrandLogo({ compact = false, tone = "light" }: BrandLogoProps) {
           width="44"
           height="44"
           rx="11"
-          className={isDarkBg ? "fill-[#16333D]" : "fill-[#0B2027] dark:fill-[#16333D]"}
+          fill={isDarkBg ? "#16333D" : "#0B2027"}
         />
         <path
           d="M14 13v18a4 4 0 0 0 4 4h16"

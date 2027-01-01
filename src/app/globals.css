@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   --ink-primary: #0B2027;
   --ink-soft: #122C35;
   --ink-muted: #536870;
   --ink-subtle: #788E96;
 
-  /* Light Mode: Pure White Page + Soft Ice-Aqua Boxes */
+  /* Crisp Light Palette: Pure White Page + Soft Ice-Aqua Boxes */
   --surface-base: #FFFFFF;
   --surface-card: #EEF7F8;
   --surface-inner: #FFFFFF;
@@ -22,35 +20,12 @@
   --hero-em-bg: rgba(200, 245, 96, 0.55);
 }
 
-.dark {
-  color-scheme: dark;
-  --ink-primary: #F4F8F9;
-  --ink-soft: #DDE8EB;
-  --ink-muted: #9AAEB5;
-  --ink-subtle: #6F858C;
-
-  /* Dark Mode: Pure Black Page + Elevated Charcoal-Petrol Boxes */
-  --surface-base: #000000;
-  --surface-card: #0F171A;
-  --surface-inner: #070C0E;
-  --surface-panel: #162226;
-  --aqua-wash: #162226;
-  --aqua-tint: #1B2A2F;
-  --line-color: #1F2F35;
-
-  --lime-soft-bg: rgba(200, 245, 96, 0.16);
-  --coral-text: #FF876B;
-  --hero-em-bg: rgba(200, 245, 96, 0.22);
-}
-
 @theme inline {
-  /* Theme-aware tokens */
   --color-petrol: var(--ink-primary);
   --color-petrol-soft: var(--ink-soft);
   --color-petrol-muted: var(--ink-muted);
   --color-petrol-subtle: var(--ink-subtle);
 
-  /* Fixed dark petrol tokens (stay deep petrol in both light & dark modes) */
   --color-petrol-fixed: #0B2027;
   --color-petrol-fixed-soft: #122C35;
   --color-petrol-panel: var(--surface-panel);
@@ -90,21 +65,12 @@ h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
 }
 
-/* Clean Pure White (light) / Pure Black (dark) hero & bands */
 .bg-hero-aura {
   background-color: #FFFFFF;
 }
 
-.dark .bg-hero-aura {
-  background-color: #000000;
-}
-
 .bg-aqua-band {
   background-color: #FFFFFF;
-}
-
-.dark .bg-aqua-band {
-  background-color: #000000;
 }
 
 /* Translucent lime highlight on hero headline */
@@ -116,7 +82,7 @@ h1, h2, h3, h4, .font-heading {
   line-height: 1.06;
 }
 
-/* TezAds-inspired dark 60px hairline grid */
+/* Dark 60px hairline grid for contrast sections */
 .bg-dark-grid-60 {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -131,22 +97,10 @@ h1, h2, h3, h4, .font-heading {
     0 24px 64px -24px rgba(11, 32, 39, 0.12);
 }
 
-.dark .shadow-window {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.5),
-    0 24px 64px -24px rgba(0, 0, 0, 0.75);
-}
-
 .shadow-card-clean {
   box-shadow:
     0 1px 2px rgba(11, 32, 39, 0.03),
     0 10px 28px -18px rgba(11, 32, 39, 0.08);
-}
-
-.dark .shadow-card-clean {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 12px 30px -18px rgba(0, 0, 0, 0.65);
 }
 
 @media (prefers-reduced-motion: reduce) {
