@@ -224,46 +224,46 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
 
   return (
     <section id="book-demo" className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-6">
-        <div className="shadow-soft grid grid-cols-1 overflow-hidden rounded-[30px] border border-line bg-white lg:grid-cols-12">
-          {/* Left Panel (5 cols): Clean Brand Gradient Info */}
-          <div className="bg-logo-gradient flex flex-col justify-between gap-8 p-7 text-white sm:p-9 lg:col-span-5">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-6">
+        <div className="shadow-crisp grid grid-cols-1 overflow-hidden rounded-2xl border border-hairline bg-white lg:grid-cols-12">
+          {/* Left Panel (5 cols): Crisp Deep Carbon Concierge Panel */}
+          <div className="flex flex-col justify-between gap-8 bg-carbon p-7 text-white sm:p-9 lg:col-span-5">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-bright">
                 Book a Demo
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.12] text-white">
+              <h2 className="mt-3 text-3xl font-extrabold leading-[1.12] text-white">
                 See how Leadvertize revives your dormant pipeline.
               </h2>
-              <p className="mt-3.5 text-sm leading-relaxed text-white/85 sm:text-base">
-                Schedule a 20-minute walkthrough with Murad and the team. We’ll
-                show you how pilot agencies in Dubai reactivate leads and book
-                qualified meetings safely.
+              <p className="mt-3.5 text-sm leading-relaxed text-slate-400 sm:text-[0.95rem]">
+                Schedule a focused 20-minute walkthrough with Murad and the team.
+                We’ll walk through how Dubai pilot agencies reactivate leads and
+                book qualified meetings safely.
               </p>
 
-              <ul className="mt-6 space-y-3 text-sm text-white/95">
+              <ul className="mt-7 space-y-3 text-sm text-slate-200">
                 <li className="flex items-center gap-2.5">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-teal-200" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-teal-bright" aria-hidden="true" />
                   <span>Consent-first, human-approved workflows</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <CalendarClock className="h-4 w-4 shrink-0 text-teal-200" aria-hidden="true" />
+                  <CalendarClock className="h-4 w-4 shrink-0 text-teal-bright" aria-hidden="true" />
                   <span>Timezone-aware scheduling &amp; direct reply</span>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-2xl bg-white/12 p-4 backdrop-blur-xs">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-100">
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-wider text-slate-400">
+                  <Mail className="h-3.5 w-3.5 text-teal-bright" aria-hidden="true" />
                   <span>Direct Email</span>
                 </div>
-                <p className="mt-1 text-sm text-white/90">
+                <p className="mt-1 text-sm text-slate-300">
                   Prefer email?{" "}
                   <a
                     href={`mailto:${config.contactEmail}?subject=Leadvertize%20%E2%80%94%20Book%20a%20Demo`}
-                    className="font-bold text-white underline underline-offset-4 hover:text-teal-100"
+                    className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-teal-bright"
                   >
                     {config.contactEmail}
                   </a>
@@ -272,13 +272,13 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
 
               <form
                 onSubmit={handlePilotSubscribe}
-                className="rounded-2xl bg-white/12 p-4 backdrop-blur-xs"
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
               >
                 <label
                   htmlFor="pilot-updates-email"
-                  className="block text-xs font-bold text-white/95"
+                  className="block text-xs font-semibold text-slate-200"
                 >
-                  Not ready for a call? Get pilot launch updates
+                  Not ready for a call? Get pilot rollout updates
                 </label>
                 <div className="mt-2.5 flex gap-2">
                   <input
@@ -288,18 +288,18 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     value={pilotEmail}
                     onChange={(e) => setPilotEmail(e.target.value)}
                     placeholder="you@agency.ae"
-                    className="min-h-[40px] min-w-0 flex-1 rounded-xl border border-white/25 bg-white/15 px-3 text-sm text-white placeholder:text-white/65 focus:border-white focus:outline-none"
+                    className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-white/15 bg-carbon-soft px-3 text-sm text-white placeholder:text-slate-500 focus:border-cobalt focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={pilotSubmitting}
-                    className="shrink-0 cursor-pointer rounded-xl bg-white px-4 text-xs font-extrabold text-brand-navy transition-colors hover:bg-mist disabled:opacity-60"
+                    className="shrink-0 cursor-pointer rounded-lg bg-white px-4 text-xs font-bold text-carbon transition-colors hover:bg-slate-200 disabled:opacity-60"
                   >
                     {pilotSubmitting ? "..." : "Join"}
                   </button>
                 </div>
                 {pilotStatus && (
-                  <p role="status" className="mt-2 text-xs font-semibold text-teal-100">
+                  <p role="status" className="mt-2 text-xs font-medium text-teal-bright">
                     {pilotStatus.text}
                   </p>
                 )}
@@ -307,7 +307,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
             </div>
           </div>
 
-          {/* Right Panel (7 cols): Effortless 2-Step Guided Form */}
+          {/* Right Panel (7 cols): Crisp 2-Step Guided Form */}
           <div className="p-7 sm:p-9 lg:col-span-7">
             {confirmation ? (
               <div
@@ -315,40 +315,40 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                 aria-live="polite"
                 className="flex h-full flex-col items-center justify-center py-6 text-center"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-teal/12 text-brand-teal">
-                  <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-teal/12 text-teal">
+                  <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <span className="mt-4 rounded-full bg-mist px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-brand-navy ring-1 ring-line">
+                <span className="mt-4 rounded-md border border-hairline bg-surface px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-carbon">
                   Ref: {confirmation.data.referenceCode}
                 </span>
-                <h3 className="mt-3 text-2xl font-extrabold text-ink">
-                  You’re booked in the queue
+                <h3 className="mt-3 text-2xl font-bold text-carbon">
+                  Demo request received
                 </h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-body">
                   {confirmation.message}
                 </p>
 
-                <div className="mt-6 w-full max-w-md rounded-2xl border border-line bg-mist p-4 text-left text-xs sm:text-sm">
+                <div className="mt-6 w-full max-w-md rounded-xl border border-hairline bg-surface p-4 text-left text-xs sm:text-sm">
                   <div className="flex justify-between py-1">
-                    <span className="text-muted">Company</span>
-                    <strong className="text-ink">{confirmation.data.companyName}</strong>
+                    <span className="text-slate-subtle">Company</span>
+                    <strong className="text-carbon">{confirmation.data.companyName}</strong>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-muted">Email</span>
-                    <strong className="text-ink">{confirmation.data.email}</strong>
+                    <span className="text-slate-subtle">Email</span>
+                    <strong className="text-carbon">{confirmation.data.email}</strong>
                   </div>
                   {confirmation.data.preferredDate && (
                     <div className="flex justify-between py-1">
-                      <span className="text-muted">Preferred time</span>
-                      <strong className="text-ink">
+                      <span className="text-slate-subtle">Preferred time</span>
+                      <strong className="text-carbon">
                         {confirmation.data.preferredDate}{" "}
                         {confirmation.data.preferredTimeSlot || ""}
                       </strong>
                     </div>
                   )}
                   <div className="flex justify-between py-1">
-                    <span className="text-muted">Timezone</span>
-                    <strong className="text-ink">{confirmation.data.timezone}</strong>
+                    <span className="text-slate-subtle">Timezone</span>
+                    <strong className="text-carbon">{confirmation.data.timezone}</strong>
                   </div>
                 </div>
 
@@ -367,22 +367,21 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       consentAccepted: false,
                     }));
                   }}
-                  className="mt-6 cursor-pointer text-sm font-bold text-brand-blue hover:underline"
+                  className="mt-6 cursor-pointer text-sm font-semibold text-cobalt hover:underline"
                 >
                   Submit another request
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                {/* Clean 2-step progress indicator */}
-                <div className="mb-6 flex items-center justify-between border-b border-line pb-4">
+                <div className="mb-6 flex items-center justify-between border-b border-hairline pb-4">
                   <div>
-                    <h3 className="text-xl font-extrabold text-ink">
+                    <h3 className="text-xl font-bold text-carbon">
                       {step === 1
                         ? "Step 1 of 2 — About your team"
                         : "Step 2 of 2 — Pick a time"}
                     </h3>
-                    <p className="mt-0.5 text-xs text-muted">
+                    <p className="mt-0.5 text-xs text-slate-subtle">
                       {step === 1
                         ? "Just the essentials so we can tailor your walkthrough."
                         : "Select your market and a convenient time window."}
@@ -390,19 +389,18 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                   </div>
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span
-                      className={`h-2 w-8 rounded-full transition-colors ${
-                        step >= 1 ? "bg-brand-blue" : "bg-line"
+                      className={`h-1.5 w-8 rounded-full transition-colors ${
+                        step >= 1 ? "bg-cobalt" : "bg-hairline"
                       }`}
                     />
                     <span
-                      className={`h-2 w-8 rounded-full transition-colors ${
-                        step === 2 ? "bg-brand-teal" : "bg-line"
+                      className={`h-1.5 w-8 rounded-full transition-colors ${
+                        step === 2 ? "bg-teal" : "bg-hairline"
                       }`}
                     />
                   </div>
                 </div>
 
-                {/* Anti-spam honeypot */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="demo-website">Website</label>
                   <input
@@ -421,7 +419,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <div>
                         <label
                           htmlFor="demo-fullName"
-                          className="mb-1.5 block text-xs font-bold text-brand-navy"
+                          className="mb-1.5 block text-xs font-semibold text-carbon"
                         >
                           Full Name <span className="text-red-600">*</span>
                         </label>
@@ -433,10 +431,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           value={form.fullName}
                           onChange={(e) => updateField("fullName", e.target.value)}
                           placeholder="Omar Al-Mansoori"
-                          className="min-h-[46px] w-full rounded-xl border border-line bg-mist/50 px-3.5 text-sm text-ink placeholder:text-muted/65 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                          className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3.5 text-sm text-carbon placeholder:text-slate-subtle/65 focus:border-carbon focus:outline-none focus:ring-2 focus:ring-carbon/10"
                         />
                         {fieldErrors.fullName?.[0] && (
-                          <p className="mt-1 text-xs font-semibold text-red-700">
+                          <p className="mt-1 text-xs font-medium text-red-700">
                             {fieldErrors.fullName[0]}
                           </p>
                         )}
@@ -445,7 +443,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <div>
                         <label
                           htmlFor="demo-email"
-                          className="mb-1.5 block text-xs font-bold text-brand-navy"
+                          className="mb-1.5 block text-xs font-semibold text-carbon"
                         >
                           Work Email <span className="text-red-600">*</span>
                         </label>
@@ -457,10 +455,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           value={form.email}
                           onChange={(e) => updateField("email", e.target.value)}
                           placeholder="omar@agency.ae"
-                          className="min-h-[46px] w-full rounded-xl border border-line bg-mist/50 px-3.5 text-sm text-ink placeholder:text-muted/65 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                          className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3.5 text-sm text-carbon placeholder:text-slate-subtle/65 focus:border-carbon focus:outline-none focus:ring-2 focus:ring-carbon/10"
                         />
                         {fieldErrors.email?.[0] && (
-                          <p className="mt-1 text-xs font-semibold text-red-700">
+                          <p className="mt-1 text-xs font-medium text-red-700">
                             {fieldErrors.email[0]}
                           </p>
                         )}
@@ -471,7 +469,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <div>
                         <label
                           htmlFor="demo-phone"
-                          className="mb-1.5 block text-xs font-bold text-brand-navy"
+                          className="mb-1.5 block text-xs font-semibold text-carbon"
                         >
                           Phone / WhatsApp <span className="text-red-600">*</span>
                         </label>
@@ -483,10 +481,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           value={form.phone}
                           onChange={(e) => updateField("phone", e.target.value)}
                           placeholder="+971 50 123 4567"
-                          className="min-h-[46px] w-full rounded-xl border border-line bg-mist/50 px-3.5 text-sm text-ink placeholder:text-muted/65 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                          className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3.5 text-sm text-carbon placeholder:text-slate-subtle/65 focus:border-carbon focus:outline-none focus:ring-2 focus:ring-carbon/10"
                         />
                         {fieldErrors.phone?.[0] && (
-                          <p className="mt-1 text-xs font-semibold text-red-700">
+                          <p className="mt-1 text-xs font-medium text-red-700">
                             {fieldErrors.phone[0]}
                           </p>
                         )}
@@ -495,7 +493,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <div>
                         <label
                           htmlFor="demo-companyName"
-                          className="mb-1.5 block text-xs font-bold text-brand-navy"
+                          className="mb-1.5 block text-xs font-semibold text-carbon"
                         >
                           Agency / Company <span className="text-red-600">*</span>
                         </label>
@@ -509,10 +507,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                             updateField("companyName", e.target.value)
                           }
                           placeholder="Marina Prime Properties"
-                          className="min-h-[46px] w-full rounded-xl border border-line bg-mist/50 px-3.5 text-sm text-ink placeholder:text-muted/65 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                          className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3.5 text-sm text-carbon placeholder:text-slate-subtle/65 focus:border-carbon focus:outline-none focus:ring-2 focus:ring-carbon/10"
                         />
                         {fieldErrors.companyName?.[0] && (
-                          <p className="mt-1 text-xs font-semibold text-red-700">
+                          <p className="mt-1 text-xs font-medium text-red-700">
                             {fieldErrors.companyName[0]}
                           </p>
                         )}
@@ -520,7 +518,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     </div>
 
                     <div>
-                      <span className="mb-2 block text-xs font-bold text-brand-navy">
+                      <span className="mb-2 block text-xs font-semibold text-carbon">
                         Business Type
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -533,10 +531,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               onClick={() =>
                                 updateField("companyType", option.value)
                               }
-                              className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
+                              className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-brand-blue bg-brand-blue text-white"
-                                  : "border-line bg-mist text-ink hover:border-brand-blue/40 hover:bg-white"
+                                  ? "border-carbon bg-carbon text-white"
+                                  : "border-hairline bg-surface text-carbon hover:border-carbon/30 hover:bg-white"
                               }`}
                             >
                               {option.label}
@@ -549,7 +547,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="bg-logo-cta mt-2 inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_28px_-12px_rgba(47,118,246,0.65)] transition-all hover:-translate-y-0.5"
+                      className="mt-2 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-carbon px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-carbon-muted"
                     >
                       Continue to Scheduling
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -558,7 +556,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                 ) : (
                   <div className="space-y-4">
                     <div>
-                      <span className="mb-2 block text-xs font-bold text-brand-navy">
+                      <span className="mb-2 block text-xs font-semibold text-carbon">
                         Primary Market
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -569,10 +567,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               key={option.value}
                               type="button"
                               onClick={() => updateField("market", option.value)}
-                              className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
+                              className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-brand-teal bg-brand-teal text-white"
-                                  : "border-line bg-mist text-ink hover:border-brand-teal/40 hover:bg-white"
+                                  ? "border-carbon bg-carbon text-white"
+                                  : "border-hairline bg-surface text-carbon hover:border-carbon/30 hover:bg-white"
                               }`}
                             >
                               {option.label}
@@ -586,7 +584,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <div>
                         <label
                           htmlFor="demo-date"
-                          className="mb-1.5 block text-xs font-bold text-brand-navy"
+                          className="mb-1.5 block text-xs font-semibold text-carbon"
                         >
                           Preferred Date
                         </label>
@@ -598,23 +596,23 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                           onChange={(e) =>
                             updateField("preferredDate", e.target.value)
                           }
-                          className="min-h-[44px] w-full rounded-xl border border-line bg-mist/50 px-3 text-sm text-ink focus:border-brand-blue focus:bg-white focus:outline-none"
+                          className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3 text-sm text-carbon focus:border-carbon focus:outline-none"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="demo-timezone"
-                          className="mb-1.5 flex items-center gap-1 text-xs font-bold text-brand-navy"
+                          className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-carbon"
                         >
-                          <Globe2 className="h-3.5 w-3.5 text-brand-teal" aria-hidden="true" />
+                          <Globe2 className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
                           Timezone
                         </label>
                         <select
                           id="demo-timezone"
                           value={form.timezone}
                           onChange={(e) => updateField("timezone", e.target.value)}
-                          className="min-h-[44px] w-full rounded-xl border border-line bg-mist/50 px-3 text-sm text-ink focus:border-brand-blue focus:bg-white focus:outline-none"
+                          className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3 text-sm text-carbon focus:border-carbon focus:outline-none"
                         >
                           {timezoneOptions.map((tz) => (
                             <option key={tz} value={tz}>
@@ -625,9 +623,8 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       </div>
                     </div>
 
-                    {/* Pill Time Window Picker */}
                     <div>
-                      <span className="mb-2 block text-xs font-bold text-brand-navy">
+                      <span className="mb-2 block text-xs font-semibold text-carbon">
                         Preferred Time Window
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -638,10 +635,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                               key={slot}
                               type="button"
                               onClick={() => updateField("preferredTimeSlot", slot)}
-                              className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold transition-all ${
+                              className={`cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-brand-blue bg-brand-blue text-white"
-                                  : "border-line bg-mist text-ink hover:border-brand-blue/40 hover:bg-white"
+                                  ? "border-cobalt bg-cobalt text-white"
+                                  : "border-hairline bg-surface text-carbon hover:border-carbon/30 hover:bg-white"
                               }`}
                             >
                               {slot}
@@ -654,10 +651,10 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     <div>
                       <label
                         htmlFor="demo-notes"
-                        className="mb-1.5 block text-xs font-bold text-brand-navy"
+                        className="mb-1.5 block text-xs font-semibold text-carbon"
                       >
                         Current CRM or Notes{" "}
-                        <span className="font-normal text-muted">(Optional)</span>
+                        <span className="font-normal text-slate-subtle">(Optional)</span>
                       </label>
                       <input
                         id="demo-notes"
@@ -665,19 +662,19 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                         value={form.notes}
                         onChange={(e) => updateField("notes", e.target.value)}
                         placeholder="e.g. HubSpot / Excel, ~3,000 past leads"
-                        className="min-h-[44px] w-full rounded-xl border border-line bg-mist/50 px-3.5 text-sm text-ink placeholder:text-muted/65 focus:border-brand-blue focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-lg border border-hairline bg-white px-3.5 text-sm text-carbon placeholder:text-slate-subtle/65 focus:border-carbon focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted">
+                      <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-body">
                         <input
                           type="checkbox"
                           checked={form.consentAccepted}
                           onChange={(e) =>
                             updateField("consentAccepted", e.target.checked)
                           }
-                          className="mt-0.5 h-4 w-4 shrink-0 rounded border-line accent-brand-blue"
+                          className="mt-0.5 h-4 w-4 shrink-0 rounded border-hairline accent-carbon"
                         />
                         <span>
                           I agree to be contacted by the Leadvertize team to
@@ -685,7 +682,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                         </span>
                       </label>
                       {fieldErrors.consentAccepted?.[0] && (
-                        <p className="mt-1 text-xs font-semibold text-red-700">
+                        <p className="mt-1 text-xs font-medium text-red-700">
                           {fieldErrors.consentAccepted[0]}
                         </p>
                       )}
@@ -694,7 +691,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                     {errorMessage && (
                       <div
                         role="alert"
-                        className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-800"
+                        className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
                       >
                         {errorMessage}
                       </div>
@@ -704,7 +701,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-line bg-white px-4 text-sm font-bold text-brand-navy hover:bg-mist"
+                        className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-hairline bg-white px-4 text-sm font-semibold text-carbon hover:bg-surface"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         Back
@@ -713,7 +710,7 @@ export function BookDemoSection({ config }: BookDemoSectionProps) {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="bg-logo-cta inline-flex min-h-[50px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 text-sm font-bold text-white shadow-[0_14px_28px_-12px_rgba(47,118,246,0.65)] transition-all hover:-translate-y-0.5 disabled:opacity-70"
+                        className="inline-flex min-h-[48px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-carbon px-6 text-sm font-semibold text-white transition-colors hover:bg-carbon-muted disabled:opacity-70"
                       >
                         {submitting ? (
                           <>

@@ -13,7 +13,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const lGradId = `leadvertize-l-${idSuffix}`;
   const pathGradId = `leadvertize-path-${idSuffix}`;
-  const size = compact ? 34 : 40;
+  const size = compact ? 32 : 36;
   const isDarkBg = tone === "dark";
 
   return (
@@ -54,7 +54,6 @@ export function BrandLogo({
           </linearGradient>
         </defs>
 
-        {/* Rounded L frame */}
         <path
           d="M11 8v27a5 5 0 0 0 5 5h23"
           stroke={`url(#${lGradId})`}
@@ -62,8 +61,6 @@ export function BrandLogo({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-
-        {/* Rising connector bar */}
         <path
           d="M16 33 L26.5 22.5 L36.5 13"
           stroke={`url(#${pathGradId})`}
@@ -71,8 +68,6 @@ export function BrandLogo({
           strokeLinecap="round"
           opacity="0.72"
         />
-
-        {/* 3 rising brand nodes: Royal Blue -> Ocean Blue -> Vibrant Teal */}
         <circle cx="16" cy="33" r="4.5" fill="#2F76F6" />
         <circle cx="26.5" cy="22.5" r="4.6" fill="#2B95C6" />
         <circle cx="36.5" cy="13" r="5.2" fill="#139E9B" />
@@ -80,15 +75,15 @@ export function BrandLogo({
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[1.15rem] font-extrabold tracking-[0.015em] ${
-            isDarkBg ? "text-white" : "text-ink"
+          className={`font-display text-[1.08rem] font-extrabold tracking-[0.01em] ${
+            isDarkBg ? "text-white" : "text-carbon"
           }`}
         >
           LEADVERTIZE
         </span>
         <span
-          className={`mt-1 text-[0.56rem] font-bold uppercase tracking-[0.21em] ${
-            isDarkBg ? "text-brand-teal-light" : "text-brand-teal"
+          className={`mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.2em] ${
+            isDarkBg ? "text-slate-400" : "text-slate-subtle"
           }`}
         >
           Revenue Operations

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Exact Brand Identity Palette sampled from Leadvertize Logo */
-  --color-brand-midnight: #0B192C;
-  --color-brand-deep: #0F2342;
-  --color-brand-navy: #143A78;
-  --color-brand-blue: #2F76F6;
-  --color-brand-ocean: #2B95C6;
-  --color-brand-teal: #139E9B;
-  --color-brand-teal-light: #22B8B4;
+  /* Crisp Monochrome Foundation (90% of UI) */
+  --color-carbon: #0A0E17;
+  --color-carbon-soft: #111827;
+  --color-carbon-muted: #1E293B;
+  --color-slate-body: #525B6B;
+  --color-slate-subtle: #71717A;
+  --color-surface: #F8FAFC;
+  --color-surface-subtle: #F4F5F7;
+  --color-hairline: #E5E7EB;
 
-  /* Clean Neutral Surfaces */
-  --color-ink: #0E1F38;
-  --color-muted: #586B82;
-  --color-mist: #F6F9FD;
-  --color-mist-deep: #EDF3FB;
-  --color-line: #E1EAF5;
+  /* Precision Logo Accents (used sparingly so the brand mark shines) */
+  --color-cobalt: #2563EB;
+  --color-ocean: #2B95C6;
+  --color-teal: #0D9488;
+  --color-teal-bright: #14B8A6;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -28,7 +28,7 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #0E1F38;
+  color: #0A0E17;
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -36,67 +36,54 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.028em;
+  letter-spacing: -0.03em;
 }
 
-/* Signature logo blue-to-teal accents */
-.bg-logo-gradient {
-  background: linear-gradient(135deg, #143A78 0%, #2F76F6 52%, #139E9B 100%);
-}
-
-.bg-logo-cta {
-  background: linear-gradient(135deg, #2F76F6 0%, #143A78 100%);
-}
-
-.text-logo-gradient {
-  background: linear-gradient(95deg, #2F76F6 5%, #2B95C6 52%, #139E9B 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Clean modern elevation */
-.shadow-soft {
-  box-shadow: 0 18px 45px -20px rgba(20, 58, 120, 0.16), 0 2px 10px -4px rgba(20, 58, 120, 0.06);
-}
-
-.shadow-card {
-  box-shadow: 0 10px 28px -16px rgba(20, 58, 120, 0.14);
-}
-
-.shadow-midnight {
-  box-shadow: 0 32px 72px -24px rgba(11, 25, 44, 0.48);
-}
-
-/* Very subtle architectural line grid for midnight navy panels */
-.bg-navy-grid {
+/* Hairline architectural grid — whisper subtle */
+.bg-subtle-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(10, 14, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 14, 23, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-@keyframes pulse-teal {
+.bg-carbon-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Ultra-clean neutral shadows (Mercury / Vercel style) */
+.shadow-crisp {
+  box-shadow: 0 1px 2px rgba(10, 14, 23, 0.04), 0 16px 40px -22px rgba(10, 14, 23, 0.12);
+}
+
+.shadow-card-clean {
+  box-shadow: 0 1px 2px rgba(10, 14, 23, 0.04), 0 8px 24px -16px rgba(10, 14, 23, 0.09);
+}
+
+@keyframes pulse-dot {
   0% {
-    box-shadow: 0 0 0 0 rgba(19, 158, 155, 0.45);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(19, 158, 155, 0);
+    box-shadow: 0 0 0 7px rgba(13, 148, 136, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(19, 158, 155, 0);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
   }
 }
 
-.animate-pulse-teal {
-  animation: pulse-teal 2.4s infinite;
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-pulse-teal {
+  .animate-pulse-dot {
     animation: none !important;
   }
 }

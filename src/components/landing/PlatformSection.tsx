@@ -107,7 +107,7 @@ const STAGES: StageItem[] = [
       "One-click pause, assign, or human takeover in a shared inbox",
     ],
     previewTitle: "Unified Conversation Inbox",
-    previewBadge: "Human Takeover Ready",
+    previewBadge: "Takeover Ready",
     previewItems: [
       {
         label: "Buyer Question Answered From FAQ",
@@ -141,7 +141,7 @@ const STAGES: StageItem[] = [
       "Clear reporting on replies, opt-outs, and confirmed meetings",
     ],
     previewTitle: "Revenue Operations Funnel",
-    previewBadge: "End-to-End Attribution",
+    previewBadge: "Full Attribution",
     previewItems: [
       {
         label: "Advisor Consultation Scheduled",
@@ -178,37 +178,27 @@ export function PlatformSection() {
   return (
     <section
       id="how-it-works"
-      className="bg-navy-grid relative overflow-hidden bg-brand-midnight py-20 text-white lg:py-24"
+      className="bg-carbon-grid relative bg-carbon py-20 text-white lg:py-24"
     >
-      {/* Subtle brand blue & teal atmospheric glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[420px] rounded-full bg-brand-blue/16 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[420px] rounded-full bg-brand-teal/16 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-[1140px] px-5 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-teal/35 bg-brand-teal/12 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.15em] text-brand-teal-light">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-6">
+        <div className="max-w-2xl">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-bright">
             How It Works
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold leading-[1.12] text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-extrabold leading-[1.12] text-white sm:text-4xl">
             Four clear steps from dormant lead to booked meeting.
           </h2>
-          <p className="mt-3.5 text-base text-slate-300">
-            Simple for your sales team to run. Built with enterprise consent and
-            approval guardrails underneath.
+          <p className="mt-3.5 text-base text-slate-400">
+            Simple for your sales team to run. Built with consent and approval
+            guardrails underneath.
           </p>
         </div>
 
-        {/* Clean 4-Stage Horizontal Stepper */}
+        {/* Crisp 4-Stage Stepper */}
         <div
           role="tablist"
           aria-label="Leadvertize 4-stage workflow"
-          className="mt-11 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3"
+          className="mt-10 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3"
         >
           {STAGES.map((item, idx) => {
             const Icon = item.icon;
@@ -220,26 +210,26 @@ export function PlatformSection() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveIdx(idx)}
-                className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
+                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition-all sm:p-4 ${
                   selected
-                    ? "border-brand-blue bg-brand-deep shadow-[0_14px_30px_-14px_rgba(47,118,246,0.65)] ring-1 ring-brand-blue/40"
-                    : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:bg-white/[0.06]"
+                    ? "border-white/25 bg-white/[0.08] text-white"
+                    : "border-white/10 bg-transparent text-slate-400 hover:border-white/20 hover:bg-white/[0.03] hover:text-slate-200"
                 }`}
               >
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold transition-colors ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
                     selected
-                      ? "bg-logo-gradient text-white"
-                      : "bg-white/10 text-brand-teal-light"
+                      ? "bg-cobalt text-white"
+                      : "bg-white/8 text-slate-400"
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-brand-teal-light">
+                  <span className="block text-[0.66rem] font-semibold uppercase tracking-wider text-slate-400">
                     Step {item.number}
                   </span>
-                  <strong className="block truncate text-xs font-bold text-white sm:text-sm">
+                  <strong className="block truncate text-xs font-semibold text-white sm:text-sm">
                     {item.label}
                   </strong>
                 </span>
@@ -248,21 +238,20 @@ export function PlatformSection() {
           })}
         </div>
 
-        {/* Active Stage Content Panel */}
+        {/* Stage Detail Surface */}
         <div
           key={stage.id}
           role="tabpanel"
-          className="shadow-midnight mt-6 grid grid-cols-1 gap-8 rounded-3xl border border-white/12 bg-brand-deep/85 p-6 backdrop-blur-sm sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
+          className="mt-5 grid grid-cols-1 gap-8 rounded-2xl border border-white/10 bg-carbon-soft p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
         >
-          {/* Left Explanation (6 cols) */}
           <div className="lg:col-span-6">
-            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-teal-light">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-teal-bright">
               Stage {stage.number} · {stage.label}
             </span>
-            <h3 className="mt-2.5 text-2xl font-extrabold leading-tight text-white sm:text-[1.75rem]">
+            <h3 className="mt-2.5 text-2xl font-bold leading-tight text-white sm:text-[1.7rem]">
               {stage.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
               {stage.summary}
             </p>
 
@@ -270,9 +259,9 @@ export function PlatformSection() {
               {stage.bullets.map((bullet) => (
                 <li
                   key={bullet}
-                  className="flex items-start gap-3 text-sm text-slate-100"
+                  className="flex items-start gap-3 text-sm text-slate-200"
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-teal/20 text-brand-teal-light">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal/20 text-teal-bright">
                     <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                   </span>
                   <span>{bullet}</span>
@@ -281,13 +270,12 @@ export function PlatformSection() {
             </ul>
           </div>
 
-          {/* Right Preview Card (6 cols) */}
-          <div className="rounded-2xl border border-white/12 bg-brand-midnight/90 p-5 sm:p-6 lg:col-span-6">
+          <div className="rounded-xl border border-white/10 bg-carbon p-5 sm:p-6 lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-              <strong className="font-display text-sm font-extrabold text-white">
+              <strong className="font-display text-sm font-bold text-white">
                 {stage.previewTitle}
               </strong>
-              <span className="rounded-full bg-brand-blue/20 px-3 py-1 text-[0.68rem] font-bold text-sky-200 ring-1 ring-brand-blue/40">
+              <span className="rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[0.68rem] font-semibold text-slate-300">
                 {stage.previewBadge}
               </span>
             </div>
@@ -296,26 +284,26 @@ export function PlatformSection() {
               {stage.previewItems.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.03] p-3.5"
+                  className="flex items-start justify-between gap-3 rounded-lg border border-white/8 bg-white/[0.02] p-3.5"
                 >
                   <div className="min-w-0">
-                    <strong className="block text-xs font-bold text-white sm:text-sm">
+                    <strong className="block text-xs font-semibold text-white sm:text-sm">
                       {item.label}
                     </strong>
                     <span className="mt-0.5 block text-xs text-slate-400">
                       {item.meta}
                     </span>
                   </div>
-                  <span className="shrink-0 rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[0.68rem] font-bold text-brand-teal-light ring-1 ring-brand-teal/30">
+                  <span className="shrink-0 rounded-full bg-teal/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-teal-bright">
                     {item.status}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-brand-teal/25 bg-brand-teal/10 px-3.5 py-2.5 text-xs text-teal-100">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs text-slate-300">
               <ShieldCheck
-                className="h-4 w-4 shrink-0 text-brand-teal-light"
+                className="h-4 w-4 shrink-0 text-teal-bright"
                 aria-hidden="true"
               />
               <span>{stage.guardrail}</span>
@@ -323,15 +311,15 @@ export function PlatformSection() {
           </div>
         </div>
 
-        {/* Subtle 5-Engine Architecture Pill Strip */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
-          <span className="mr-1 font-semibold text-slate-400">
-            Powered by 5 connected engines:
+        {/* Quiet 5-Engine Architecture Strip */}
+        <div className="mt-7 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <span className="mr-1 font-medium text-slate-500">
+            5 connected engines:
           </span>
           {FIVE_ENGINES.map((engine) => (
             <span
               key={engine}
-              className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-semibold text-slate-200"
+              className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-medium text-slate-300"
             >
               {engine}
             </span>
