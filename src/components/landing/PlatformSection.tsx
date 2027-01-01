@@ -29,7 +29,7 @@ const STAGES: StageItem[] = [
     id: "connect",
     number: "01",
     label: "Connect & Segment",
-    title: "Turn messy spreadsheets into clean buyer segments",
+    title: "Clean spreadsheets into eligible buyer segments",
     summary:
       "Import leads from your CRM or CSV exports with automatic deduplication, field normalization, and consent eligibility checks.",
     icon: Database,
@@ -62,14 +62,14 @@ const STAGES: StageItem[] = [
   {
     id: "reactivate",
     number: "02",
-    label: "Reactivate & Nurture",
-    title: "Launch personalised campaigns your team approves first",
+    label: "Draft & Approve",
+    title: "Launch personalised campaigns your team signs off first",
     summary:
       "AI drafts contextual follow-ups grounded in your approved business knowledge and each lead’s history — waiting for human approval before sending.",
     icon: Send,
     bullets: [
       "Personalised outreach tailored to past property interest",
-      "Mandatory human review and approval before campaign launch",
+      "Mandatory manager review and approval before campaign launch",
       "Controlled send batches respecting local quiet hours",
     ],
     previewTitle: "Campaign Approval Gate",
@@ -96,13 +96,13 @@ const STAGES: StageItem[] = [
   {
     id: "qualify",
     number: "03",
-    label: "AI Qualify & Handoff",
+    label: "Qualify & Handoff",
     title: "Answer enquiries promptly with instant human takeover",
     summary:
       "When a prospect replies, the AI Sales Agent captures location, budget, and timeline using only approved facts — or escalates straight to your advisor.",
     icon: MessageSquareText,
     bullets: [
-      "Replies only from your verified agency knowledge base",
+      "Replies strictly from your verified agency knowledge base",
       "Never invents availability, pricing, yields, or guarantees",
       "One-click pause, assign, or human takeover in a shared inbox",
     ],
@@ -164,11 +164,31 @@ const STAGES: StageItem[] = [
 ];
 
 const FIVE_ENGINES = [
-  "Lead Reactivation",
-  "Authority & Content",
-  "Prospecting & Outreach",
-  "AI Sales Agent",
-  "Revenue Operations",
+  {
+    num: "01",
+    name: "Lead Reactivation",
+    desc: "Wake up dormant CRM & CSV databases with consent-gated campaigns.",
+  },
+  {
+    num: "02",
+    name: "Authority & Content",
+    desc: "Publish investor education shaped around your brokerage persona.",
+  },
+  {
+    num: "03",
+    name: "Prospecting & Outreach",
+    desc: "Reach relevant buyers and route warm replies directly into pipeline.",
+  },
+  {
+    num: "04",
+    name: "AI Sales Agent",
+    desc: "Qualify enquiries from approved facts with instant human takeover.",
+  },
+  {
+    num: "05",
+    name: "Revenue Operations",
+    desc: "Monitor delivery, replies, and booked consultations in one view.",
+  },
 ];
 
 export function PlatformSection() {
@@ -176,29 +196,31 @@ export function PlatformSection() {
   const stage = STAGES[activeIdx];
 
   return (
-    <section id="how-it-works" className="bg-aqua py-10 lg:py-16">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-6">
-        <div className="shadow-petrol rounded-[32px] bg-petrol p-7 text-white sm:p-10 lg:p-12">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center rounded-full bg-lime px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-petrol">
-                How It Works
-              </span>
-              <h2 className="font-heading mt-4 text-3xl font-bold leading-[1.08] text-white sm:text-4xl">
-                Four clear steps from dormant lead to booked meeting.
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm text-aqua/80">
-              Simple for your team to run. Built with strict consent and human
-              approval guardrails underneath.
+    <>
+      {/* Clean Light 4-Step Interactive Walkthrough */}
+      <section
+        id="how-it-works"
+        className="border-t border-line bg-surface px-5 py-20 sm:px-7 md:py-28"
+      >
+        <div className="mx-auto max-w-[1120px]">
+          <div className="mx-auto max-w-[660px] text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-coral-deep">
+              How It Works
+            </span>
+            <h2 className="font-heading mt-3 text-[28px] font-bold leading-[1.1] tracking-tight text-petrol md:text-[40px] lg:text-[44px]">
+              From cold CRM list to booked consultation.
+            </h2>
+            <p className="mt-3.5 text-base text-petrol-muted">
+              Four disciplined steps designed for human oversight and clean
+              advisor handoffs.
             </p>
           </div>
 
-          {/* 4 Interactive Stage Pills */}
+          {/* Minimal Hairline 4-Step Selector */}
           <div
             role="tablist"
             aria-label="Leadvertize 4-stage workflow"
-            className="mt-9 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3"
+            className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4"
           >
             {STAGES.map((item, idx) => {
               const Icon = item.icon;
@@ -210,52 +232,49 @@ export function PlatformSection() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveIdx(idx)}
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-3.5 text-left transition-all sm:p-4 ${
+                  className={`flex cursor-pointer flex-col rounded-xl border p-4 text-left transition-all ${
                     selected
-                      ? "border-lime bg-lime text-petrol"
-                      : "border-white/10 bg-petrol-soft text-white hover:border-white/25"
+                      ? "border-petrol bg-white shadow-card-clean"
+                      : "border-line bg-white/60 text-petrol-muted hover:border-petrol/25 hover:bg-white"
                   }`}
                 >
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                      selected
-                        ? "bg-petrol text-lime"
-                        : "bg-white/10 text-lime"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
+                  <div className="flex items-center justify-between">
                     <span
-                      className={`block text-[0.66rem] font-extrabold uppercase tracking-wider ${
-                        selected ? "text-petrol/70" : "text-lime"
+                      className={`text-xs font-bold ${
+                        selected ? "text-coral-deep" : "text-petrol-subtle"
                       }`}
                     >
-                      Step {item.number}
+                      {item.number}
                     </span>
-                    <strong className="font-heading block truncate text-xs font-bold sm:text-sm">
-                      {item.label}
-                    </strong>
-                  </span>
+                    <Icon
+                      className={`h-4 w-4 ${
+                        selected ? "text-petrol" : "text-petrol-subtle"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <strong className="font-heading mt-3 block text-sm font-bold text-petrol sm:text-[0.95rem]">
+                    {item.label}
+                  </strong>
                 </button>
               );
             })}
           </div>
 
-          {/* Active Stage Content Panel */}
+          {/* Active Stage Detail Card */}
           <div
             key={stage.id}
             role="tabpanel"
-            className="mt-5 grid grid-cols-1 gap-8 rounded-[26px] bg-petrol-soft p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+            className="shadow-window mt-5 grid grid-cols-1 gap-8 rounded-2xl border border-line bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
           >
             <div className="lg:col-span-6">
-              <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-lime">
-                Stage {stage.number} · {stage.label}
+              <span className="text-xs font-bold uppercase tracking-[0.12em] text-coral-deep">
+                Step {stage.number} · {stage.label}
               </span>
-              <h3 className="font-heading mt-2.5 text-2xl font-bold leading-tight text-white sm:text-[1.75rem]">
+              <h3 className="font-heading mt-2.5 text-2xl font-bold leading-tight text-petrol sm:text-[1.75rem]">
                 {stage.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-aqua/85 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-petrol-muted sm:text-base">
                 {stage.summary}
               </p>
 
@@ -263,9 +282,9 @@ export function PlatformSection() {
                 {stage.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex items-start gap-3 text-sm text-white/95"
+                    className="flex items-start gap-2.5 text-sm text-petrol"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime text-petrol">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime-soft text-petrol">
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                     </span>
                     <span>{bullet}</span>
@@ -274,12 +293,12 @@ export function PlatformSection() {
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-petrol p-5 sm:p-6 lg:col-span-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-                <strong className="font-heading text-sm font-bold text-white">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6 lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
+                <strong className="font-heading text-sm font-bold text-petrol">
                   {stage.previewTitle}
                 </strong>
-                <span className="rounded-full bg-coral px-3 py-0.5 text-[0.68rem] font-extrabold text-petrol">
+                <span className="rounded-md bg-white px-2.5 py-0.5 text-[0.7rem] font-semibold text-petrol ring-1 ring-line">
                   {stage.previewBadge}
                 </span>
               </div>
@@ -288,46 +307,70 @@ export function PlatformSection() {
                 {stage.previewItems.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-start justify-between gap-3 rounded-xl bg-petrol-card p-3.5"
+                    className="flex items-start justify-between gap-3 rounded-lg border border-line bg-white p-3.5"
                   >
                     <div className="min-w-0">
-                      <strong className="block text-xs font-bold text-white sm:text-sm">
+                      <strong className="block text-xs font-semibold text-petrol sm:text-sm">
                         {item.label}
                       </strong>
-                      <span className="mt-0.5 block text-xs text-aqua/75">
+                      <span className="mt-0.5 block text-xs text-petrol-muted">
                         {item.meta}
                       </span>
                     </div>
-                    <span className="shrink-0 rounded-full bg-lime/18 px-2.5 py-0.5 text-[0.68rem] font-bold text-lime">
+                    <span className="shrink-0 rounded-full bg-lime-soft px-2.5 py-0.5 text-[0.68rem] font-semibold text-petrol">
                       {item.status}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-lime/25 bg-lime/10 px-3.5 py-2.5 text-xs font-medium text-lime">
-                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <div className="mt-4 flex items-center gap-2 rounded-lg bg-aqua-wash px-3.5 py-2.5 text-xs font-medium text-petrol">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-petrol" aria-hidden="true" />
                 <span>{stage.guardrail}</span>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* 5 Engines Bar */}
-          <div className="mt-7 flex flex-wrap items-center gap-2 text-xs text-aqua/80">
-            <span className="mr-1 font-bold text-white">
-              Powered by 5 connected engines:
-            </span>
-            {FIVE_ENGINES.map((engine) => (
-              <span
-                key={engine}
-                className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-semibold text-white"
-              >
-                {engine}
+      {/* TezAds-inspired Dark 60px-Grid Contrast Band: 5 Connected Engines */}
+      <section className="bg-dark-grid-60 bg-petrol px-5 py-16 text-white sm:px-7 md:py-22">
+        <div className="mx-auto max-w-[1120px]">
+          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-lime">
+                Platform Architecture
               </span>
+              <h2 className="font-heading mt-2.5 text-2xl font-bold tracking-tight text-white md:text-[34px]">
+                Five connected engines. One system.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm text-white/65">
+              Instead of stitching together five separate subscriptions, every
+              stage shares one clean lead record.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {FIVE_ENGINES.map((engine) => (
+              <div
+                key={engine.num}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-lime/35 hover:bg-white/[0.05]"
+              >
+                <span className="font-heading text-xs font-bold text-lime">
+                  {engine.num}
+                </span>
+                <h3 className="font-heading mt-2 text-base font-bold text-white">
+                  {engine.name}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-white/65">
+                  {engine.desc}
+                </p>
+              </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

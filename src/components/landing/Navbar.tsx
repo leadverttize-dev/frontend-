@@ -9,6 +9,7 @@ interface NavbarProps {
 }
 
 const LINKS = [
+  { id: "product", label: "Product", href: "#product" },
   { id: "why", label: "Why Leadvertize", href: "#why" },
   { id: "how-it-works", label: "How It Works", href: "#how-it-works" },
   { id: "story", label: "Founder", href: "#story" },
@@ -19,27 +20,27 @@ export function Navbar({ onBookDemo }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div
-        className={`mx-auto flex h-[68px] max-w-[1140px] items-center justify-between gap-4 rounded-full border-2 px-4 transition-all duration-200 sm:px-5 ${
-          scrolled
-            ? "border-petrol/15 bg-white/95 shadow-card-aqua backdrop-blur-md"
-            : "border-petrol/10 bg-white/85 backdrop-blur-sm"
-        }`}
-      >
+    <header
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-line bg-white/90 py-3 shadow-[0_6px_24px_-16px_rgba(11,32,39,0.14)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent py-4 lg:py-5"
+      }`}
+    >
+      <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-6 px-5 sm:px-7">
         <a
           href="#top"
           aria-label="Leadvertize home"
-          className="rounded-full pl-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
+          className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petrol"
         >
-          <BrandLogo compact idSuffix="nav" />
+          <BrandLogo compact />
         </a>
 
         <nav
@@ -50,23 +51,21 @@ export function Navbar({ onBookDemo }: NavbarProps) {
             <a
               key={link.id}
               href={link.href}
-              className="rounded-full px-4 py-2 text-sm font-semibold text-petrol/85 transition-colors hover:bg-aqua-soft hover:text-petrol"
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-petrol-muted transition-colors hover:text-petrol"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <button
             type="button"
             onClick={onBookDemo}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-petrol px-5 py-2 text-sm font-bold text-white transition-all hover:bg-petrol-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol px-4.5 py-2 text-sm font-semibold text-white transition-all hover:bg-petrol-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
           >
             Book a Demo
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-lime text-petrol">
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+            <ArrowRight className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
           </button>
         </div>
 
@@ -76,7 +75,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-petrol/15 bg-aqua-soft text-petrol md:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-petrol md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -86,7 +85,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="mx-auto mt-2 max-w-[1140px] rounded-3xl border-2 border-petrol/12 bg-white p-4 shadow-petrol md:hidden"
+          className="mx-5 mt-3 rounded-2xl border border-line bg-white p-4 shadow-window md:hidden"
         >
           <div className="flex flex-col gap-1">
             {LINKS.map((link) => (
@@ -94,7 +93,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
                 key={link.id}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-2xl px-4 py-3 text-sm font-bold text-petrol hover:bg-aqua-soft"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-petrol hover:bg-surface"
               >
                 {link.label}
               </a>
@@ -105,7 +104,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
                 setMobileOpen(false);
                 onBookDemo();
               }}
-              className="mt-2 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-petrol px-5 text-sm font-bold text-white"
+              className="mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-petrol px-4 py-2.5 text-sm font-semibold text-white"
             >
               Book a Demo
               <ArrowRight className="h-4 w-4 text-lime" aria-hidden="true" />

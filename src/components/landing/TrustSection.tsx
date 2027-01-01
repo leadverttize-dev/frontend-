@@ -1,85 +1,72 @@
 import Image from "next/image";
 import React from "react";
 import { MapPin } from "lucide-react";
-import { AnimatedCounter } from "./AnimatedCounter";
 
 export function TrustSection() {
   return (
-    <section id="story" className="bg-aqua py-10 lg:py-16">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-6">
-        <div className="shadow-card-aqua grid grid-cols-1 items-center gap-8 rounded-[32px] bg-white p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
-          {/* Portrait (4 cols) */}
-          <div className="mx-auto w-full max-w-[270px] lg:col-span-4 lg:max-w-none">
-            <div className="relative aspect-square overflow-hidden rounded-full border-4 border-lime bg-aqua-soft shadow-card-aqua">
-              <Image
-                src="/images/murad-butt.jpg"
-                alt="Murad Butt, Founder and CEO of Leadvertize"
-                fill
-                sizes="(max-width: 1024px) 270px, 30vw"
-                className="object-cover object-[center_18%]"
-              />
-            </div>
-            <div className="mt-4 text-center">
-              <strong className="font-heading block text-lg font-bold text-petrol">
-                Murad Butt
-              </strong>
-              <span className="text-xs font-bold uppercase tracking-[0.12em] text-coral-deep">
-                Founder &amp; CEO, Leadvertize
-              </span>
-            </div>
+    <section
+      id="story"
+      className="border-b border-line bg-white px-5 py-20 sm:px-7 md:py-28"
+    >
+      <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Clean Framed Portrait (4 cols) */}
+        <div className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:max-w-none">
+          <div className="shadow-card-clean relative aspect-[4/4.6] overflow-hidden rounded-2xl border border-line bg-surface">
+            <Image
+              src="/images/murad-butt.jpg"
+              alt="Murad Butt, Founder and CEO of Leadvertize"
+              fill
+              sizes="(max-width: 1024px) 300px, 32vw"
+              className="object-cover object-[center_18%]"
+            />
           </div>
-
-          {/* Concise Story (8 cols) */}
-          <div className="lg:col-span-8">
-            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-coral-deep">
-              Founder-Led, Operator-Built
+          <div className="mt-3.5 text-center lg:text-left">
+            <strong className="font-heading block text-base font-bold text-petrol">
+              Murad Butt
+            </strong>
+            <span className="text-xs font-medium text-petrol-muted">
+              Founder &amp; CEO, Leadvertize
             </span>
-            <h2 className="font-heading mt-2.5 text-2xl font-bold leading-tight text-petrol sm:text-3xl lg:text-[2.2rem]">
-              Built from 8 years inside real estate revenue teams — not from a
-              theory.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-petrol-muted sm:text-base">
-              After working hands-on with 50 real estate agencies and property
-              developers across the UAE, UK, and Pakistan, one pattern stood
-              out: teams kept paying for new leads while past enquiries sat
-              cold. Leadvertize productises those field-tested recovery
-              workflows into one AI-powered platform.
-            </p>
+          </div>
+        </div>
 
-            <blockquote className="font-heading my-5 inline-block rounded-2xl bg-lime px-5 py-3 text-lg font-bold text-petrol">
-              “From managing leads to managing revenue.”
-            </blockquote>
+        {/* Clean Editorial Operator Story (8 cols) */}
+        <div className="lg:col-span-8">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-coral-deep">
+            Operator-Built
+          </span>
+          <h2 className="font-heading mt-3 text-[28px] font-bold leading-[1.12] tracking-tight text-petrol md:text-[38px]">
+            Built from 8 years inside real estate revenue teams — not from a
+            theory.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-petrol-muted">
+            After working hands-on with 50 real estate agencies and property
+            developers across the UAE, UK, and Pakistan, one bottleneck appeared
+            everywhere: teams kept paying for fresh leads while past enquiries
+            went cold. Leadvertize productises those field-tested recovery
+            workflows into one clean platform.
+          </p>
 
-            <div className="mt-2 grid grid-cols-3 gap-3 sm:gap-4">
-              <div className="rounded-2xl bg-aqua-soft p-4">
-                <strong className="font-heading block text-2xl font-bold text-petrol sm:text-3xl">
-                  <AnimatedCounter target={50} />
-                </strong>
-                <span className="mt-1 block text-xs font-semibold text-petrol-muted">
-                  Real estate firms worked with
-                </span>
-              </div>
-              <div className="rounded-2xl bg-aqua-soft p-4">
-                <strong className="font-heading block text-2xl font-bold text-petrol sm:text-3xl">
-                  <AnimatedCounter target={8} suffix=" yrs" />
-                </strong>
-                <span className="mt-1 block text-xs font-semibold text-petrol-muted">
-                  Marketing &amp; RevOps experience
-                </span>
-              </div>
-              <div className="rounded-2xl bg-aqua-soft p-4">
-                <strong className="font-heading inline-flex items-center gap-1 text-xl font-bold text-petrol sm:text-2xl">
-                  <MapPin
-                    className="h-4 w-4 shrink-0 text-coral-deep sm:h-5 sm:w-5"
-                    aria-hidden="true"
-                  />
-                  Dubai
-                </strong>
-                <span className="mt-1 block text-xs font-semibold text-petrol-muted">
-                  Pilot launch → UK &amp; PK next
-                </span>
-              </div>
-            </div>
+          <blockquote className="font-heading my-6 border-l-2 border-coral pl-4 text-lg font-bold text-petrol sm:text-xl">
+            “From managing leads to managing revenue.”
+          </blockquote>
+
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-5 text-sm text-petrol-muted">
+            <span>
+              <strong className="font-heading font-bold text-petrol">50</strong>{" "}
+              real estate firms worked with
+            </span>
+            <span>
+              <strong className="font-heading font-bold text-petrol">8 yrs</strong>{" "}
+              marketing &amp; RevOps
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-4 w-4 text-coral" aria-hidden="true" />
+              <strong className="font-heading font-bold text-petrol">
+                Dubai Pilot
+              </strong>{" "}
+              → UK &amp; Pakistan
+            </span>
           </div>
         </div>
       </div>

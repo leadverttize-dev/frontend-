@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Exact Color Theme from User Reference */
+  /* Refined & Sophisticated Leadvertize Palette (TezAds-inspired restraint) */
   --color-petrol: #0B2027;
-  --color-petrol-soft: #122D36;
-  --color-petrol-card: #173843;
-  --color-aqua: #D9EEF0;
-  --color-aqua-soft: #EFF8F8;
-  --color-aqua-line: #B8DCE0;
+  --color-petrol-soft: #122C35;
+  --color-petrol-muted: #536870;
+  --color-petrol-subtle: #788E96;
+
+  /* Airy Light Surfaces (derived from #D9EEF0 / #EFF8F8 at luxury restraint) */
+  --color-surface: #F9FCFC;
+  --color-aqua-wash: #EEF7F8;
+  --color-aqua-tint: #D9EEF0;
+  --color-line: #E1ECEE;
+
+  /* Precision Brand Accents */
   --color-lime: #C8F560;
-  --color-lime-hover: #B8EC42;
+  --color-lime-soft: #EBFBC2;
   --color-coral: #FF6B4A;
   --color-coral-deep: #B53C22;
-  --color-petrol-muted: #425E67;
 
-  /* Exact Font System from tezads.com */
+  /* Exact TezAds Font Pairing */
   --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
@@ -25,7 +30,7 @@ html {
 }
 
 body {
-  background-color: #D9EEF0;
+  background-color: #F9FCFC;
   color: #0B2027;
   font-family: var(--font-body);
   overflow-x: clip;
@@ -34,39 +39,41 @@ body {
 
 h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
-  letter-spacing: -0.03em;
 }
 
-/* Crisp tactile shadows matching Deep Petrol */
-.shadow-petrol {
-  box-shadow: 0 22px 48px -24px rgba(11, 32, 39, 0.25);
+/* TezAds-inspired hero top atmospheric wash (subtle Aqua -> crisp White) */
+.bg-hero-aura {
+  background: radial-gradient(135% 95% at 50% 0%, #DFEFF1 0%, #F9FCFC 58%);
 }
 
-.shadow-card-aqua {
-  box-shadow: 0 12px 28px -18px rgba(11, 32, 39, 0.16);
+/* Subtle section gradient band */
+.bg-aqua-band {
+  background: linear-gradient(180deg, #FAFDFD 0%, #EEF7F8 55%, #E7F3F5 100%);
 }
 
-@keyframes pulse-coral {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 107, 74, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(255, 107, 74, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 107, 74, 0);
-  }
+/* TezAds-inspired dark 60px hairline grid */
+.bg-dark-grid-60 {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-.animate-pulse-coral {
-  animation: pulse-coral 2.3s infinite;
+/* Whisper-clean diffused elevation */
+.shadow-window {
+  box-shadow:
+    0 1px 2px rgba(11, 32, 39, 0.04),
+    0 24px 64px -24px rgba(11, 32, 39, 0.14);
+}
+
+.shadow-card-clean {
+  box-shadow:
+    0 1px 2px rgba(11, 32, 39, 0.03),
+    0 10px 28px -18px rgba(11, 32, 39, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-pulse-coral {
-    animation: none !important;
   }
 }

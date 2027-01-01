@@ -35,7 +35,7 @@ export function LandingPageClient() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-aqua">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar onBookDemo={scrollToDemo} />
       <main id="main-content" className="flex-1">
         <HeroSection

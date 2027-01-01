@@ -17,7 +17,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B2027",
+  themeColor: "#F9FCFC",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,10 +44,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen bg-aqua text-petrol antialiased selection:bg-lime selection:text-petrol">
+      <body className="min-h-screen bg-surface text-petrol antialiased selection:bg-lime/60 selection:text-petrol">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-petrol focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-lime focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-petrol focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           Skip to content
         </a>
