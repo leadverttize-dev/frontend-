@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { MapPin } from "lucide-react";
+import muradButtPortrait from "../../../public/images/murad-butt.jpg";
 
 export function TrustSection() {
   return (
@@ -13,9 +14,10 @@ export function TrustSection() {
         <div className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:max-w-none">
           <div className="shadow-card-clean relative aspect-[4/4.6] overflow-hidden rounded-2xl border border-line bg-surface">
             <Image
-              src="/images/murad-butt.jpg"
+              src={muradButtPortrait}
               alt="Murad Butt, Founder and CEO of Leadvertize"
               fill
+              placeholder="blur"
               sizes="(max-width: 1024px) 300px, 32vw"
               className="object-cover object-[center_18%]"
             />
